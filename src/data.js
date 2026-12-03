@@ -80,7 +80,7 @@ export const STATS = [
     value: 4.7,
     decimals: 1,
     suffix: "★",
-    note: "13 Verified Reviews",
+    note: "Customer Rated Studio",
   },
   {
     id: "services",
