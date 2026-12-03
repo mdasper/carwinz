@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
@@ -8,15 +8,13 @@ import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
-import logoImg from "./assets/logo.webp";
-
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
-const AlignmentPage = lazy(() => import("./pages/AlignmentPage"));
-const BeforeAfterPage = lazy(() => import("./pages/BeforeAfterPage"));
-const PricingPage = lazy(() => import("./pages/PricingPage"));
-const GalleryPage = lazy(() => import("./pages/GalleryPage"));
-const FaqPage = lazy(() => import("./pages/FaqPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
+import ServicesPage from "./pages/ServicesPage";
+import AlignmentPage from "./pages/AlignmentPage";
+import BeforeAfterPage from "./pages/BeforeAfterPage";
+import PricingPage from "./pages/PricingPage";
+import GalleryPage from "./pages/GalleryPage";
+import FaqPage from "./pages/FaqPage";
+import ContactPage from "./pages/ContactPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,14 +39,6 @@ function ScrollProgressBar() {
       style={{ scaleX, transformOrigin: "0%" }}
       className="fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-[#E0A800] via-[#FFC629] to-[#FFD95A] shadow-[0_0_10px_#FFC629]"
     />
-  );
-}
-
-function PageLoader() {
-  return (
-    <div className="flex min-h-[60vh] w-full items-center justify-center bg-[#0B0E10]">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#B6F23A] border-t-transparent" />
-    </div>
   );
 }
 
@@ -78,12 +68,15 @@ function FoamWipeOverlay({ routeKey }) {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       >
         <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[#FFC629] bg-[#6B7478] shadow-[0_0_32px_rgba(255,198,41,0.65)]">
-          <img src={logoImg} alt="" className="h-full w-full object-cover" />
+          <img src={BUSINESS_INFO_LOGO} alt="" className="h-full w-full object-cover" />
         </div>
       </motion.div>
     </motion.div>
   );
 }
+
+import logoImg from "./assets/logo.webp";
+const BUSINESS_INFO_LOGO = logoImg;
 
 function AnimatedRoutes({ ready, onResetScroll }) {
   const location = useLocation();
@@ -110,19 +103,17 @@ function AnimatedRoutes({ ready, onResetScroll }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Suspense fallback={<PageLoader />}>
-            <Routes location={location}>
-              <Route path="/" element={<HomePage ready={ready} />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/alignment" element={<AlignmentPage />} />
-              <Route path="/before-after" element={<BeforeAfterPage />} />
-              <Route path="/pricing" element={<PricingPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/faq" element={<FaqPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<HomePage ready={ready} />} />
-            </Routes>
-          </Suspense>
+          <Routes location={location}>
+            <Route path="/" element={<HomePage ready={ready} />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/alignment" element={<AlignmentPage />} />
+            <Route path="/before-after" element={<BeforeAfterPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<HomePage ready={ready} />} />
+          </Routes>
         </motion.div>
       </AnimatePresence>
     </>
