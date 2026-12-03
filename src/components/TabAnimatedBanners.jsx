@@ -30,9 +30,9 @@ function BannerShell({ badge, title, highlight, subtitle, ctaText, waMessage, ri
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#FFC629]/45 bg-[#14181A]/80 px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#FFC629] hover:text-[#FFC629]"
+                  className="btn-lime-ghost inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs uppercase"
                 >
-                  <Phone className="h-4 w-4 text-[#FFC629]" />
+                  <Phone className="h-4 w-4" />
                   Call Now
                 </a>
                 <MagneticButton
@@ -354,9 +354,9 @@ export function RouteGuideAnimatedBanner() {
               <p className="text-xs text-slate-400">Monday to Saturday</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 pt-1 text-xs font-semibold text-emerald-400">
-            <CheckCircle2 className="h-4 w-4" />
-            Walk-ins & Pre-booked Slots Welcome
+          <div className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#B6F23A]">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#B6F23A]" />
+            Open Now • Walk-ins &amp; Pre-booked Slots Welcome
           </div>
         </div>
       }

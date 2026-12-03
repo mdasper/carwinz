@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
 
-const BUBBLES = Array.from({ length: 12 }, (_, i) => ({
+const BUBBLES = Array.from({ length: 8 }, (_, i) => ({
   id: i,
-  left: `${(i * 8.4 + 3) % 96}%`,
-  size: 10 + (i % 4) * 7,
-  duration: `${11 + (i % 5) * 3}s`,
-  delay: `${(i % 6) * 1.4}s`,
+  left: `${(i * 11.4 + 6) % 92}%`,
+  size: 6 + (i % 3) * 3,
+  duration: `${13 + (i % 4) * 3}s`,
+  delay: `${(i % 5) * 1.6}s`,
 }));
 
-const SPARKLES = Array.from({ length: 10 }, (_, i) => ({
+const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
   id: i,
-  left: `${(i * 9.7 + 5) % 92}%`,
-  top: `${(i * 11.3 + 8) % 85}%`,
-  size: 10 + (i % 3) * 5,
-  duration: `${2.4 + (i % 4) * 0.7}s`,
-  delay: `${(i % 5) * 0.6}s`,
+  left: `${(i * 15.2 + 8) % 90}%`,
+  top: `${(i * 13.7 + 10) % 80}%`,
+  size: 9 + (i % 2) * 4,
+  duration: `${2.8 + (i % 3) * 0.8}s`,
+  delay: `${(i % 4) * 0.7}s`,
 }));
 
 export function CustomCursor() {
@@ -67,12 +67,15 @@ export function CustomCursor() {
 
 export function FloatingParticles() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Floating foam bubbles */}
+    <div
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden opacity-25 sm:block"
+      aria-hidden="true"
+    >
+      {/* Floating foam bubbles & water droplets (Neon Lime accent) */}
       {BUBBLES.map((b) => (
         <span
           key={`b-${b.id}`}
-          className="animate-float-up absolute -bottom-10 rounded-full border border-white/25 bg-gradient-to-br from-white/20 to-transparent"
+          className="animate-float-up absolute -bottom-10 rounded-full border border-[#B6F23A]/45 bg-gradient-to-br from-[#B6F23A]/20 to-transparent"
           style={{
             left: b.left,
             width: b.size,

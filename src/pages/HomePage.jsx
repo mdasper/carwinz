@@ -42,7 +42,7 @@ const STUDIO_STANDARDS = [
   {
     icon: Droplets,
     title: "pH-7.0 Snow Foam",
-    detail: "Safe for ceramic coatings, PPF, and factory clear coats without stripping wax.",
+    detail: "Safe for factory clear coats and waxed finishes without stripping gloss.",
   },
   {
     icon: ShieldCheck,

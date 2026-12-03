@@ -1,11 +1,25 @@
 import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "../data";
 import MagneticButton from "./MagneticButton";
 
-const NAV_LINKS = [
+const PRIMARY_LINKS = [
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "Alignment", to: "/alignment" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Contact", to: "/contact" },
+];
+
+const MORE_LINKS = [
+  { label: "Before / After", to: "/before-after" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "FAQ", to: "/faq" },
+];
+
+const ALL_MOBILE_LINKS = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services" },
   { label: "Alignment", to: "/alignment" },
@@ -19,6 +33,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -30,8 +45,8 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#FFC629]/20 bg-[#14181A]/90 py-2.5 backdrop-blur-xl shadow-lg shadow-black/40"
-          : "bg-gradient-to-b from-[#14181A]/95 to-transparent py-4"
+          ? "border-b border-white/10 bg-[#0B0E10]/92 py-2.5 backdrop-blur-xl shadow-lg shadow-black/50"
+          : "bg-gradient-to-b from-[#0B0E10]/95 to-transparent py-4"
       }`}
     >
       <div className="flex w-full items-center justify-between px-4 sm:px-8 lg:px-12">
@@ -48,15 +63,15 @@ export default function Navbar() {
             <span className="font-display block truncate text-sm font-extrabold tracking-wide text-white sm:text-lg">
               CAR WINZ <span className="text-[#FFC629]">CAR CARE</span>
             </span>
-            <span className="block truncate text-[9px] font-semibold tracking-[0.18em] text-slate-300 uppercase sm:text-[10px] sm:tracking-[0.22em]">
+            <span className="block truncate text-[9px] font-semibold tracking-[0.18em] text-[#AAB3B8] uppercase sm:text-[10px] sm:tracking-[0.22em]">
               {BUSINESS_INFO.tagline} • {BUSINESS_INFO.city}
             </span>
           </div>
         </Link>
 
-        {/* Desktop Links */}
-        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
+        {/* Desktop Links (5 Primary + More Dropdown) */}
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          {PRIMARY_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -65,7 +80,7 @@ export default function Navbar() {
                 `relative py-1 text-sm font-semibold transition-colors ${
                   isActive
                     ? "text-[#FFC629]"
-                    : "text-slate-200 hover:text-[#FFC629]"
+                    : "text-slate-200 hover:text-[#B6F23A]"
                 }`
               }
             >
@@ -82,15 +97,65 @@ export default function Navbar() {
               )}
             </NavLink>
           ))}
+
+          {/* More Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setMoreOpen(true)}
+            onMouseLeave={() => setMoreOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
+              className="inline-flex items-center gap-1 py-1 text-sm font-semibold text-slate-200 transition-colors hover:text-[#B6F23A]"
+            >
+              More
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${
+                  moreOpen ? "rotate-180 text-[#B6F23A]" : ""
+                }`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {moreOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute top-full right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-[#12171A]/95 p-1.5 shadow-2xl backdrop-blur-xl"
+                >
+                  {MORE_LINKS.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) =>
+                        `block rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
+                          isActive
+                            ? "bg-[#FFC629]/15 text-[#FFC629]"
+                            : "text-slate-200 hover:bg-white/5 hover:text-[#B6F23A]"
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
         {/* Actions */}
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-            className="flex items-center gap-1.5 rounded-full border border-[#FFC629]/30 bg-[#1F2528]/80 px-4 py-2 text-xs font-semibold text-slate-100 transition hover:border-[#FFC629] hover:text-[#FFC629]"
+            className="btn-lime-ghost flex items-center gap-1.5 rounded-full px-4 py-2 text-xs"
           >
-            <Phone className="h-3.5 w-3.5 text-[#FFC629]" />
+            <Phone className="h-3.5 w-3.5" />
             {BUSINESS_INFO.phoneDisplay}
           </a>
           <MagneticButton
@@ -108,7 +173,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFC629]/30 bg-[#1F2528]/80 text-white lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFC629]/30 bg-[#12171A]/80 text-white lg:hidden"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -122,10 +187,10 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-b border-[#FFC629]/20 bg-[#14181A]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-b border-white/10 bg-[#0B0E10]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-2 px-6 py-5">
-              {NAV_LINKS.map((link) => (
+              {ALL_MOBILE_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}

@@ -52,12 +52,12 @@ export default function Hero({ ready = true }) {
         />
       </motion.div>
 
-      {/* Studio Vignette & Golden Rim Glow */}
+      {/* Studio Vignette & Readability Overlay */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "radial-gradient(circle at 75% 45%, rgba(255,198,41,0.16), transparent 48%), linear-gradient(90deg, rgba(16,20,22,0.96) 0%, rgba(16,20,22,0.78) 48%, rgba(16,20,22,0.28) 100%)",
+            "radial-gradient(circle at 75% 45%, rgba(255,198,41,0.14), transparent 48%), linear-gradient(90deg, rgba(11,14,16,0.97) 0%, rgba(11,14,16,0.84) 52%, rgba(11,14,16,0.42) 100%)",
         }}
       />
 
@@ -69,6 +69,16 @@ export default function Hero({ ready = true }) {
       {/* Foreground Content */}
       <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.5 }}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F23A]/35 bg-[#0B0E10]/80 px-4 py-1.5 text-xs font-semibold text-[#B6F23A] backdrop-blur-md"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#B6F23A]" />
+            Pick &amp; Drop Available in Natham
+          </motion.div>
+
           {/* Split-Text Headline Reveal */}
           <h1 className="font-display text-3xl leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             {HEADLINE_WORDS.map((word, idx) => {
@@ -139,7 +149,7 @@ export default function Hero({ ready = true }) {
 
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-[#FFC629]/45 bg-[#1F2528]/75 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-[#FFC629] hover:bg-[#FFC629]/15"
+              className="btn-lime-ghost inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm backdrop-blur-md"
             >
               View Services
             </Link>

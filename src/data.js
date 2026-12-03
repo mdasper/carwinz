@@ -18,7 +18,7 @@ import baExteriorBeforeImg from "./assets/ba-exterior-before.jpg";
 import baExteriorAfterImg from "./assets/ba-exterior-after.jpg";
 import baInteriorBeforeImg from "./assets/ba-interior-before.jpg";
 import baInteriorAfterImg from "./assets/ba-interior-after.webp";
-import baWheelsBeforeImg from "./assets/ba-wheels-before.webp";
+import baWheelsBeforeImg from "./assets/ba-wheels-before.jpg";
 import baWheelsAfterImg from "./assets/ba-wheels-after.webp";
 import gallery1Img from "./assets/gallery-1.webp";
 import gallery2Img from "./assets/gallery-2.webp";
@@ -58,7 +58,21 @@ export function buildWhatsAppUrl(customMessage) {
   )}`;
 }
 
-// Placeholder numbers kept here for client confirmation
+export function isStudioOpenNow() {
+  try {
+    const now = new Date();
+    const ist = new Date(
+      now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+    );
+    const day = ist.getDay(); // 0 = Sun
+    const minutes = ist.getHours() * 60 + ist.getMinutes();
+    if (day === 0) return false;
+    return minutes >= 9 * 60 + 30 && minutes < 19 * 60 + 30;
+  } catch {
+    return true;
+  }
+}
+
 export const STATS = [
   {
     id: "rating",
@@ -69,28 +83,28 @@ export const STATS = [
     note: "13 Verified Reviews",
   },
   {
-    id: "customers",
-    label: "Happy Car Owners",
-    value: 1200,
+    id: "services",
+    label: "Specialized Services",
+    value: 7,
     decimals: 0,
-    suffix: "+",
-    note: "Across Natham & Dindigul",
+    suffix: "",
+    note: "Wash, Detailing & Alignment",
   },
   {
-    id: "cars",
-    label: "Cars Serviced",
-    value: 2500,
+    id: "precision",
+    label: "Alignment Accuracy",
+    value: 3,
     decimals: 0,
-    suffix: "+",
-    note: "Sedans, Hatchbacks & SUVs",
+    suffix: "D",
+    note: "Computerized Laser Bay",
   },
   {
-    id: "experience",
-    label: "Years of Excellence",
-    value: 5,
+    id: "steps",
+    label: "Quality Check Steps",
+    value: 6,
     decimals: 0,
-    suffix: "+",
-    note: "Dedicated Car Care Studio",
+    suffix: "",
+    note: "Inspection to Delivery",
   },
 ];
 
@@ -174,15 +188,15 @@ export const SERVICES = [
     icon: "ShieldCheck",
     image: detailingImg,
     description:
-      "Machine paint correction, swirl & oxidation removal, ceramic/sealant protection, and deep cabin restoration.",
+      "Machine paint correction, swirl & oxidation removal, gloss sealant protection, and deep cabin restoration.",
     duration: "4–6 hours",
-    recommendedFor: "Restoring older paint or protecting brand-new cars",
-    productsUsed: "Dual-action & rotary compounds, SiO2 paint sealant",
+    recommendedFor: "Restoring dull paint or refreshing older cars",
+    productsUsed: "Dual-action & rotary polishers, gloss paint sealant",
     highlights: [
       "Multi-stage machine compounding & swirl removal",
       "Headlight restoration & chrome trim polishing",
       "Deep leather conditioning & roof-liner stain care",
-      "Long-lasting UV & water-beading paint sealant",
+      "Long-lasting UV & water-beading wax sealant",
     ],
   },
   {
@@ -288,10 +302,10 @@ export const BEFORE_AFTER_ITEMS = [
     subtitle: "Road mud & water spots → Mirror-gloss showroom finish",
     beforeLabel: "Before Wash",
     afterLabel: "After Signature Wash",
-    beforeImage: baExteriorAfterImg,
+    beforeImage: baExteriorBeforeImg,
     afterImage: baExteriorAfterImg,
-    beforeFilter: "brightness(0.62) contrast(0.86) saturate(0.28) sepia(0.32)",
-    afterFilter: "brightness(1.05) contrast(1.06) saturate(1.1)",
+    beforeFilter: "none",
+    afterFilter: "none",
     caseStudy: {
       challenge:
         "Heavy red-soil mud splatter, hard-water mineral spots, and fine swirl haze from dry-cloth wiping.",
@@ -306,10 +320,10 @@ export const BEFORE_AFTER_ITEMS = [
     subtitle: "Dust, stains & dull trims → Fresh, conditioned luxury cabin",
     beforeLabel: "Before Deep Clean",
     afterLabel: "After Interior Care",
-    beforeImage: baInteriorAfterImg,
+    beforeImage: baInteriorBeforeImg,
     afterImage: baInteriorAfterImg,
-    beforeFilter: "brightness(0.60) contrast(0.84) saturate(0.25) sepia(0.28)",
-    afterFilter: "brightness(1.06) contrast(1.06) saturate(1.12)",
+    beforeFilter: "none",
+    afterFilter: "none",
     caseStudy: {
       challenge:
         "Embedded dust in seat perforations, sticky cup holders, and faded UV-exposed dashboard plastics.",
@@ -324,10 +338,10 @@ export const BEFORE_AFTER_ITEMS = [
     subtitle: "Brake dust & misaligned tracking → Gleaming alloys & 3D precision",
     beforeLabel: "Before Service",
     afterLabel: "After Alignment & Wash",
-    beforeImage: baWheelsAfterImg,
+    beforeImage: baWheelsBeforeImg,
     afterImage: baWheelsAfterImg,
-    beforeFilter: "brightness(0.58) contrast(0.85) saturate(0.22) sepia(0.35)",
-    afterFilter: "brightness(1.05) contrast(1.08) saturate(1.1)",
+    beforeFilter: "none",
+    afterFilter: "none",
     caseStudy: {
       challenge:
         "Baked-on brake dust on alloy barrels and 0.45° toe-out causing right-side steering pull.",
@@ -605,8 +619,8 @@ export const FAQS = [
       "We service all four-wheelers — Hatchbacks, Sedans, SUVs, MPVs, and Luxury Cars — with specialized bay equipment tailored for each body style.",
   },
   {
-    question: "Is your snow foam safe for ceramic-coated or wrapped cars?",
+    question: "Is your snow foam safe for waxed or glossy car paint?",
     answer:
-      "Yes! We use pH-neutral (pH 7.0) snow foam and dedicated 1200 GSM microfiber towels that safely lift dirt without stripping wax, ceramic coatings, or PPF.",
+      "Yes! We use pH-neutral (pH 7.0) snow foam and dedicated 1200 GSM microfiber towels that safely lift dirt without stripping wax or dulling your clear coat.",
   },
 ];

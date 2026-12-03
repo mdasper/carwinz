@@ -65,7 +65,7 @@ export default function PricingSection() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`glass-card relative flex flex-col rounded-3xl p-7 ${
                   plan.popular
-                    ? "border-2 border-[#FFC629] shadow-[0_0_45px_rgba(255,198,41,0.22)]"
+                    ? "border-2 border-[#B6F23A]/55 shadow-[0_0_45px_rgba(182,242,58,0.14)]"
                     : ""
                 }`}
               >
@@ -73,8 +73,8 @@ export default function PricingSection() {
                   <span
                     className={`absolute -top-3.5 right-6 inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase ${
                       plan.popular
-                        ? "bg-gradient-to-r from-[#FFD95A] to-[#FFC629] text-[#14181A] shadow-md"
-                        : "border border-[#FFC629]/40 bg-[#1F2528] text-[#FFC629]"
+                        ? "bg-[#B6F23A] text-[#0B0E10] shadow-md"
+                        : "border border-[#B6F23A]/45 bg-[#12171A] text-[#B6F23A]"
                     }`}
                   >
                     {plan.popular && <Crown className="h-3 w-3" />}
@@ -130,7 +130,7 @@ export default function PricingSection() {
                       transition={{ delay: 0.1 + fIdx * 0.06 }}
                       className="flex items-start gap-2.5 text-sm text-slate-200"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFC629]/15 text-[#FFC629]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B6F23A]/15 text-[#B6F23A]">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                       {feat}
@@ -142,9 +142,9 @@ export default function PricingSection() {
                   <div className="grid grid-cols-2 gap-3">
                     <a
                       href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-                      className="flex items-center justify-center gap-1.5 rounded-full border border-[#FFC629]/40 bg-[#1F2528] py-3 text-xs font-bold text-white uppercase transition hover:border-[#FFC629] hover:text-[#FFC629]"
+                      className="btn-lime-ghost flex items-center justify-center gap-1.5 rounded-full py-3 text-xs uppercase"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#FFC629]" />
+                      <Phone className="h-3.5 w-3.5" />
                       Call Now
                     </a>
                     <MagneticButton

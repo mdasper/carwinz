@@ -49,7 +49,7 @@ function ComparisonSlider({ item }) {
           </div>
         )}
 
-        {/* Before Image (Clipped + realistic dust/mud haze overlay) */}
+        {/* Before Image (Clipped) */}
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
@@ -62,13 +62,6 @@ function ComparisonSlider({ item }) {
             className="h-full w-full object-cover"
             draggable={false}
           />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-45 mix-blend-multiply"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 22% 72%, rgba(92,70,48,0.85), transparent 45%), radial-gradient(circle at 68% 35%, rgba(72,64,54,0.65), transparent 50%), radial-gradient(circle at 48% 82%, rgba(84,65,42,0.8), transparent 42%)",
-            }}
-          />
         </div>
 
         {/* Labels */}
@@ -79,12 +72,12 @@ function ComparisonSlider({ item }) {
           {item.afterLabel}
         </span>
 
-        {/* Divider Line & Handle */}
+        {/* Divider Line & Handle (Neon Lime accent) */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#FFC629] shadow-[0_0_12px_#FFC629]"
+          className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#B6F23A] shadow-[0_0_12px_rgba(182,242,58,0.7)]"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#14181A] bg-[#FFC629] text-[#14181A] shadow-lg">
+          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0B0E10] bg-[#B6F23A] text-[#0B0E10] shadow-lg">
             <MoveHorizontal className="h-4 w-4" />
           </div>
         </div>
@@ -98,7 +91,7 @@ function ComparisonSlider({ item }) {
         value={Math.round(position)}
         onChange={(e) => setPosition(Number(e.target.value))}
         aria-label={`Compare ${item.title}`}
-        className="mt-3 w-full accent-[#FFC629]"
+        className="mt-3 w-full accent-[#B6F23A]"
       />
 
       <div className="mt-2 px-1">

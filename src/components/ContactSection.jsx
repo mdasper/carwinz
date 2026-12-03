@@ -11,7 +11,7 @@ import {
   Send,
   User,
 } from "lucide-react";
-import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl } from "../data";
+import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl, isStudioOpenNow } from "../data";
 import MagneticButton from "./MagneticButton";
 
 export default function ContactSection() {
@@ -97,13 +97,23 @@ export default function ContactSection() {
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-bold tracking-widest text-[#FFC629] uppercase">
-                Studio Hours
-              </span>
+              {(() => {
+                const open = isStudioOpenNow();
+                return (
+                  <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest text-[#B6F23A] uppercase">
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        open ? "animate-pulse bg-[#B6F23A]" : "bg-amber-400"
+                      }`}
+                    />
+                    {open ? "Open Now" : "Closed • Opens 9:30 AM"}
+                  </span>
+                );
+              })()}
               <h3 className="font-display mt-0.5 text-lg font-bold text-white">
                 {BUSINESS_INFO.timings}
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#AAB3B8]">
                 Mon – Sat • Sunday: {BUSINESS_INFO.sundayTiming}
               </p>
             </div>
@@ -144,7 +154,7 @@ export default function ContactSection() {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="e.g. Karthik"
-                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0F1315] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#FFC629] focus:ring-2 focus:ring-[#FFC629]/20"
+                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0B0E10] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20"
                       />
                     </div>
                   </div>
@@ -161,7 +171,7 @@ export default function ContactSection() {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+91 98XXX XXXXX"
-                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0F1315] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#FFC629] focus:ring-2 focus:ring-[#FFC629]/20"
+                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0B0E10] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20"
                       />
                     </div>
                   </div>
@@ -181,7 +191,7 @@ export default function ContactSection() {
                         value={form.carModel}
                         onChange={(e) => setForm({ ...form, carModel: e.target.value })}
                         placeholder="e.g. Hyundai Creta"
-                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0F1315] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#FFC629] focus:ring-2 focus:ring-[#FFC629]/20"
+                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0B0E10] pr-4 pl-10 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20"
                       />
                     </div>
                   </div>
@@ -222,7 +232,7 @@ export default function ContactSection() {
                       <select
                         value={form.service}
                         onChange={(e) => setForm({ ...form, service: e.target.value })}
-                        className="h-12 w-full appearance-none rounded-xl border border-white/10 bg-[#0F1315] pr-10 pl-4 text-sm text-white outline-none transition focus:border-[#FFC629] focus:ring-2 focus:ring-[#FFC629]/20"
+                        className="h-12 w-full appearance-none rounded-xl border border-white/10 bg-[#0B0E10] pr-10 pl-4 text-sm text-white outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20"
                       >
                         {SERVICES.map((s) => (
                           <option key={s.id} value={s.title}>
@@ -244,7 +254,7 @@ export default function ContactSection() {
                         type="date"
                         value={form.date}
                         onChange={(e) => setForm({ ...form, date: e.target.value })}
-                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0F1315] pr-4 pl-10 text-sm text-white outline-none transition focus:border-[#FFC629] focus:ring-2 focus:ring-[#FFC629]/20"
+                        className="h-12 w-full rounded-xl border border-white/10 bg-[#0B0E10] pr-4 pl-10 text-sm text-white outline-none transition focus:border-[#B6F23A] focus:ring-2 focus:ring-[#B6F23A]/20"
                       />
                     </div>
                   </div>
@@ -323,7 +333,7 @@ export default function ContactSection() {
                 href={BUSINESS_INFO.googleMapsLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#FFC629]/45 bg-[#1F2528] px-4 py-2 text-xs font-bold text-[#FFC629] uppercase transition hover:bg-[#FFC629] hover:text-[#14181A]"
+                className="btn-lime-ghost inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs uppercase"
               >
                 Open Maps
                 <ExternalLink className="h-3.5 w-3.5" />

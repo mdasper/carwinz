@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import { BUSINESS_INFO, REVIEWS } from "../data";
+import { REVIEWS } from "../data";
 
 function ReviewCard({ review }) {
   const initials = review.name
@@ -46,12 +46,6 @@ export default function ReviewsSection() {
       className="overflow-hidden border-y border-white/5 bg-[#14181A] py-24"
     >
       <div className="mb-12 w-full px-4 text-center sm:px-8 lg:px-12">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#FFC629]/40 bg-[#FFC629]/10 px-4 py-1.5">
-          <Star className="h-4 w-4 fill-[#FFC629] text-[#FFC629]" />
-          <span className="text-xs font-bold tracking-wider text-[#FFC629] uppercase">
-            {BUSINESS_INFO.rating}★ on {BUSINESS_INFO.ratingSource} ({BUSINESS_INFO.reviewCount} Reviews)
-          </span>
-        </div>
         <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
           Trusted by <span className="text-[#FFC629]">Natham Drivers</span>
         </h2>

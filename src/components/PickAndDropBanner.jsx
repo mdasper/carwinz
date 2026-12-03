@@ -10,7 +10,7 @@ export default function PickAndDropBanner() {
         <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-12">
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-[#FFC629]/15 px-3.5 py-1 text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+              <span className="inline-block rounded-full border border-[#B6F23A]/35 bg-[#B6F23A]/15 px-3.5 py-1 text-xs font-bold tracking-widest text-[#B6F23A] uppercase">
                 Doorstep Pick & Drop
               </span>
               <h2 className="font-display mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
@@ -26,9 +26,9 @@ export default function PickAndDropBanner() {
             <div className="flex flex-wrap gap-3">
               <a
                 href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#FFC629]/45 bg-[#14181A]/80 px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#FFC629] hover:text-[#FFC629]"
+                className="btn-lime-ghost inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs uppercase"
               >
-                <Phone className="h-4 w-4 text-[#FFC629]" />
+                <Phone className="h-4 w-4" />
                 Call Now
               </a>
               <MagneticButton

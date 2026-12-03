@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Clock, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl } from "../data";
 
 function InstagramIcon({ className = "h-4 w-4" }) {
@@ -73,22 +73,14 @@ export default function Footer() {
                 wheel alignment.
               </p>
 
-              {/* Rating Pill & Socials */}
+              {/* Socials */}
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC629]/35 bg-[#1F2528] px-3.5 py-1.5 text-xs font-semibold text-white">
-                  <Star className="h-3.5 w-3.5 fill-[#FFC629] text-[#FFC629]" />
-                  <span>
-                    {BUSINESS_INFO.rating}★ ({BUSINESS_INFO.reviewCount} on{" "}
-                    {BUSINESS_INFO.ratingSource})
-                  </span>
-                </div>
-
                 <a
                   href={BUSINESS_INFO.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC629]/35 bg-[#1F2528] px-3.5 py-1.5 text-xs font-semibold text-[#FFC629] transition hover:bg-[#FFC629] hover:text-[#14181A]"
+                  className="btn-lime-ghost inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs"
                 >
                   <InstagramIcon className="h-3.5 w-3.5" />
                   {BUSINESS_INFO.instagramHandle}
@@ -106,7 +98,7 @@ export default function Footer() {
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="transition-colors hover:text-[#FFC629]"
+                      className="transition-colors hover:text-[#B6F23A]"
                     >
                       {link.label}
                     </Link>
@@ -125,9 +117,8 @@ export default function Footer() {
                   <li key={srv.id}>
                     <Link
                       to="/services"
-                      className="inline-flex items-center gap-2 transition-colors hover:text-[#FFC629]"
+                      className="transition-colors hover:text-[#B6F23A]"
                     >
-                      <Sparkles className="h-3 w-3 text-[#FFC629]/70" />
                       {srv.title}
                     </Link>
                   </li>
@@ -159,7 +150,13 @@ export default function Footer() {
                 <div className="flex items-start gap-2.5">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC629]" />
                   <div>
-                    <p>Mon – Sat: {BUSINESS_INFO.timings}</p>
+                    <p className="flex items-center gap-2">
+                      <span>Mon – Sat: {BUSINESS_INFO.timings}</span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#B6F23A]/15 px-2 py-0.5 text-[10px] font-bold text-[#B6F23A]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B6F23A]" />
+                        Open
+                      </span>
+                    </p>
                     <p className="text-xs text-slate-400">
                       Sunday: {BUSINESS_INFO.sundayTiming}
                     </p>
@@ -217,9 +214,9 @@ export default function Footer() {
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#FFC629]/25 bg-[#14181A]/95 p-2.5 backdrop-blur-lg md:hidden">
         <a
           href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-          className="flex items-center justify-center gap-2 rounded-full border border-[#FFC629]/45 bg-[#1F2528] py-2.5 text-xs font-bold text-white uppercase"
+          className="btn-lime-ghost flex items-center justify-center gap-2 rounded-full py-2.5 text-xs uppercase"
         >
-          <Phone className="h-4 w-4 text-[#FFC629]" />
+          <Phone className="h-4 w-4" />
           Call Now
         </a>
         <a
