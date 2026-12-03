@@ -1,8 +1,88 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+} from "framer-motion";
 import { Check, Crown, Info, MessageCircle, Phone } from "lucide-react";
 import { BUSINESS_INFO, PRICING_PLANS, buildWhatsAppUrl } from "../data";
 import MagneticButton from "./MagneticButton";
+import { HeadingReveal } from "./MotionReveal";
+
+function OdometerPrice({ value }) {
+  const digits = String(value).split("");
+  return (
+    <span className="font-display inline-flex items-baseline overflow-hidden text-4xl font-black text-[#FFC629]">
+      <span>₹</span>
+      {digits.map((char, idx) => (
+        <span
+          key={`${idx}-${digits.length}`}
+          className="relative inline-block h-[1.15em] overflow-hidden leading-[1.15em]"
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={char}
+              initial={{ y: "-100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{
+                duration: 0.32,
+                delay: idx * 0.04,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block"
+            >
+              {char}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function PopularSpotlightCard({ children, className = "" }) {
+  const cardRef = useRef(null);
+  const spotX = useMotionValue(-300);
+  const spotY = useMotionValue(-300);
+
+  const spotlightBg = useMotionTemplate`radial-gradient(280px circle at ${spotX}px ${spotY}px, rgba(255, 198, 41, 0.14), transparent 75%)`;
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    if (
+      window.innerWidth < 1024 ||
+      window.matchMedia("(pointer: coarse)").matches
+    ) {
+      return;
+    }
+    const rect = cardRef.current.getBoundingClientRect();
+    spotX.set(e.clientX - rect.left);
+    spotY.set(e.clientY - rect.top);
+  };
+
+  const handleMouseLeave = () => {
+    spotX.set(-300);
+    spotY.set(-300);
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={className}
+    >
+      <motion.div
+        style={{ background: spotlightBg }}
+        className="pointer-events-none absolute inset-0 rounded-3xl"
+        aria-hidden="true"
+      />
+      {children}
+    </div>
+  );
+}
 
 export default function PricingSection() {
   const [vehicleType, setVehicleType] = useState("sedan"); // sedan | suv
@@ -17,9 +97,13 @@ export default function PricingSection() {
           <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
             Transparent Rates
           </span>
-          <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-            Luxury Care, <span className="text-[#FFC629]">Honest Pricing</span>
-          </h2>
+          <div className="mt-2 flex justify-center">
+            <HeadingReveal>
+              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+                Luxury Care, <span className="text-[#FFC629]">Honest Pricing</span>
+              </h2>
+            </HeadingReveal>
+          </div>
 
           {/* Sedan / SUV Toggle */}
           <div className="mt-7 inline-flex items-center rounded-full border border-[#FFC629]/35 bg-[#1F2528] p-1.5">
@@ -56,22 +140,11 @@ export default function PricingSection() {
             const price =
               vehicleType === "sedan" ? plan.sedanPrice : plan.suvPrice;
 
-            return (
-              <motion.div
-                key={plan.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`glass-card relative flex flex-col rounded-3xl p-7 ${
-                  plan.popular
-                    ? "border-2 border-[#B6F23A]/55 shadow-[0_0_45px_rgba(182,242,58,0.14)]"
-                    : ""
-                }`}
-              >
+            const cardContent = (
+              <>
                 {plan.badge && (
                   <span
-                    className={`absolute -top-3.5 right-6 inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase ${
+                    className={`absolute -top-3.5 right-6 z-10 inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase ${
                       plan.popular
                         ? "bg-[#B6F23A] text-[#0B0E10] shadow-md"
                         : "border border-[#B6F23A]/45 bg-[#12171A] text-[#B6F23A]"
@@ -82,13 +155,15 @@ export default function PricingSection() {
                   </span>
                 )}
 
-                <h3 className="font-display text-2xl font-bold text-white">
+                <h3 className="relative z-10 font-display text-2xl font-bold text-white">
                   {plan.name}
                 </h3>
-                <p className="mt-2 text-sm text-slate-400">{plan.description}</p>
+                <p className="relative z-10 mt-2 text-sm text-slate-400">
+                  {plan.description}
+                </p>
 
-                {/* Animated Price */}
-                <div className="my-6 border-y border-white/10 py-5">
+                {/* Odometer Price */}
+                <div className="relative z-10 my-6 border-y border-white/10 py-5">
                   {plan.isQuote ? (
                     <div>
                       <span className="font-display text-3xl font-extrabold text-[#FFC629]">
@@ -100,18 +175,7 @@ export default function PricingSection() {
                     </div>
                   ) : (
                     <div className="flex items-baseline gap-2">
-                      <AnimatePresence mode="wait">
-                        <motion.span
-                          key={`${plan.id}-${vehicleType}`}
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 10 }}
-                          transition={{ duration: 0.25 }}
-                          className="font-display text-4xl font-black text-[#FFC629]"
-                        >
-                          ₹{price}
-                        </motion.span>
-                      </AnimatePresence>
+                      <OdometerPrice value={price} />
                       <span className="text-xs font-medium text-slate-400 uppercase">
                         / {vehicleType === "sedan" ? "Sedan" : "SUV"}
                       </span>
@@ -120,7 +184,7 @@ export default function PricingSection() {
                 </div>
 
                 {/* Feature Checklist */}
-                <ul className="mb-8 flex-1 space-y-3">
+                <ul className="relative z-10 mb-8 flex-1 space-y-3">
                   {plan.features.map((feat, fIdx) => (
                     <motion.li
                       key={feat}
@@ -139,7 +203,7 @@ export default function PricingSection() {
                 </ul>
 
                 {plan.isQuote ? (
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="relative z-10 grid grid-cols-2 gap-3">
                     <a
                       href={`tel:+${BUSINESS_INFO.phoneRaw}`}
                       className="btn-lime-ghost flex items-center justify-center gap-1.5 rounded-full py-3 text-xs uppercase"
@@ -170,7 +234,7 @@ export default function PricingSection() {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className={`flex items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold tracking-wider uppercase transition ${
+                    className={`relative z-10 flex items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold tracking-wider uppercase transition ${
                       plan.popular
                         ? "btn-gold"
                         : "border border-[#FFC629]/45 bg-[#1F2528] text-[#FFC629] hover:bg-[#FFC629] hover:text-[#14181A]"
@@ -179,6 +243,35 @@ export default function PricingSection() {
                     Book This
                   </MagneticButton>
                 )}
+              </>
+            );
+
+            if (plan.popular) {
+              return (
+                <motion.div
+                  key={plan.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                >
+                  <PopularSpotlightCard className="conic-gold-border relative flex h-full flex-col rounded-3xl p-7 shadow-[0_0_45px_rgba(255,198,41,0.14)]">
+                    {cardContent}
+                  </PopularSpotlightCard>
+                </motion.div>
+              );
+            }
+
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="glass-card glass-card-hover relative flex flex-col rounded-3xl p-7"
+              >
+                {cardContent}
               </motion.div>
             );
           })}

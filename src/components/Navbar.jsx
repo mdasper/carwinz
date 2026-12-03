@@ -1,7 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "../data";
 import MagneticButton from "./MagneticButton";
 
@@ -32,21 +37,36 @@ const ALL_MOBILE_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(latest > 80);
+
+    if (mobileOpen) {
+      setHidden(false);
+      return;
+    }
+
+    if (latest > 120 && latest > prev + 4) {
+      setHidden(true);
+    } else if (latest < prev - 4 || latest <= 80) {
+      setHidden(false);
+    }
+  });
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
+    <motion.header
+      initial={false}
+      animate={{ y: hidden ? "-105%" : "0%" }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 w-full transition-[padding,background-color,backdrop-filter,border-color] duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-[#0B0E10]/92 py-2.5 backdrop-blur-xl shadow-lg shadow-black/50"
-          : "bg-gradient-to-b from-[#0B0E10]/95 to-transparent py-4"
+          ? "border-b border-white/15 bg-[#0B0E10]/90 py-2 backdrop-blur-2xl shadow-lg shadow-black/60"
+          : "bg-gradient-to-b from-[#0B0E10]/95 to-transparent py-4 backdrop-blur-xs"
       }`}
     >
       <div className="flex w-full items-center justify-between px-4 sm:px-8 lg:px-12">
@@ -90,6 +110,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="navActiveUnderline"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#FFC629]"
                     />
                   )}
@@ -184,9 +205,10 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
             className="overflow-hidden border-b border-white/10 bg-[#0B0E10]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-2 px-6 py-5">
@@ -217,6 +239,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

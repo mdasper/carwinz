@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import PageHeader from "../components/PageHeader";
 import ProcessSection from "../components/ProcessSection";
 import { FoamWashAnimatedBanner } from "../components/TabAnimatedBanners";
-import { SmoothHoverCard } from "../components/MotionReveal";
+import { HeadingReveal, ImageReveal, SmoothHoverCard } from "../components/MotionReveal";
 import { SERVICES, buildWhatsAppUrl } from "../data";
 import MagneticButton from "../components/MagneticButton";
 
@@ -63,13 +63,13 @@ export default function ServicesPage() {
                     idx % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
-                  <img
+                  <ImageReveal
                     src={service.image}
                     alt={service.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    className="h-full w-full"
+                    imgClassName="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14181A]/80 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14181A]/80 via-transparent to-transparent" />
                   <span className="absolute top-4 left-4 rounded-full bg-[#FFC629] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#14181A] uppercase">
                     {service.tag}
                   </span>
@@ -148,9 +148,13 @@ export default function ServicesPage() {
             <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
               Maintenance Guide
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-              Recommended <span className="text-[#FFC629]">Care Schedule</span>
-            </h2>
+            <div className="mt-2">
+              <HeadingReveal>
+                <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+                  Recommended <span className="text-[#FFC629]">Care Schedule</span>
+                </h2>
+              </HeadingReveal>
+            </div>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {CARE_SCHEDULE.map((item, idx) => (

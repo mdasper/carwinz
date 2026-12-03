@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "../data";
 import heroStudioImg from "../assets/hero-studio.jpg";
+import heroCarImg from "../assets/hero-car.png";
 import { FloatingParticles } from "./AmbientEffects";
 import MagneticButton from "./MagneticButton";
 
@@ -18,51 +19,134 @@ const HEADLINE_WORDS = [
 ];
 
 export default function Hero({ ready = true }) {
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const parallaxDisabled = useRef(false);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 70, damping: 24, mass: 0.8 });
+  const smoothY = useSpring(mouseY, { stiffness: 70, damping: 24, mass: 0.8 });
+
+  // 2.5D depth transforms (background moves subtly, foreground car moves deeper)
+  const bgX = useTransform(smoothX, [-1, 1], [14, -14]);
+  const bgY = useTransform(smoothY, [-1, 1], [8, -8]);
+  const streaksX = useTransform(smoothX, [-1, 1], [22, -22]);
+  const carX = useTransform(smoothX, [-1, 1], [-26, 26]);
+  const carY = useTransform(smoothY, [-1, 1], [-10, 10]);
+
+  useEffect(() => {
+    parallaxDisabled.current =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }, []);
 
   const handleMouseMove = (e) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (parallaxDisabled.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 22;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
-    setParallax({ x, y });
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
   return (
     <section
       id="hero"
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-      className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#14181A] pt-28 pb-20 sm:min-h-screen sm:pt-24 sm:pb-16"
+      onMouseLeave={handleMouseLeave}
+      className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#0B0E10] pt-28 pb-20 sm:min-h-screen sm:pt-24 sm:pb-16"
     >
-      {/* Photorealistic Luxury Studio Backdrop with Smooth Mouse Parallax */}
+      {/* Layer 1: Dark Garage Background */}
       <motion.div
-        animate={{
-          x: -parallax.x,
-          y: -parallax.y,
-          scale: 1.06,
-        }}
-        transition={{ type: "spring", stiffness: 55, damping: 20 }}
-        className="absolute inset-0 z-0"
+        style={{ x: bgX, y: bgY, scale: 1.07 }}
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <img
           src={heroStudioImg}
-          alt="Car Winz Car Care Luxury Detailing Studio"
-          className="h-full w-full object-cover object-center opacity-80"
+          alt="Car Winz Car Care Dark Garage Studio"
+          className="h-full w-full object-cover object-center opacity-55"
         />
+      </motion.div>
+
+      {/* Layer 2: Animated Gold Light Streaks (transform/opacity only) */}
+      <motion.div
+        style={{ x: streaksX }}
+        className="pointer-events-none absolute inset-0 z-[1] overflow-hidden will-change-transform"
+        aria-hidden="true"
+      >
+        <motion.div
+          animate={{ x: ["-30%", "30%", "-30%"], opacity: [0.22, 0.45, 0.22] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 left-1/4 h-[140%] w-64 rotate-[24deg] bg-gradient-to-r from-transparent via-[#FFC629]/15 to-transparent"
+        />
+        <motion.div
+          animate={{ x: ["25%", "-25%", "25%"], opacity: [0.15, 0.35, 0.15] }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 right-1/4 h-[140%] w-40 rotate-[24deg] bg-gradient-to-r from-transparent via-[#FFD95A]/12 to-transparent"
+        />
+      </motion.div>
+
+      {/* Layer 3 & 4: 2.5D Car Cutout + Wet-Floor Reflection + Headlight Flash */}
+      <motion.div
+        style={{ x: carX, y: carY }}
+        className="pointer-events-none absolute right-[-12%] bottom-[6%] z-[2] w-[96%] max-w-4xl sm:right-[-4%] sm:bottom-[8%] lg:w-[62%] will-change-transform"
+        aria-hidden="true"
+      >
+        <motion.div
+          initial={{ x: "26%", opacity: 0 }}
+          animate={ready ? { x: "0%", opacity: 1 } : { x: "26%", opacity: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+        >
+          {/* Main Car Cutout */}
+          <img
+            src={heroCarImg}
+            alt=""
+            className="relative z-10 w-full object-contain mix-blend-screen brightness-110 contrast-110"
+          />
+
+          {/* Single Headlight Flash Pulse when car settles */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={
+              ready
+                ? { opacity: [0, 0.95, 0], scale: [0.7, 1.25, 1.4] }
+                : { opacity: 0 }
+            }
+            transition={{ duration: 0.55, delay: 0.85, ease: "easeOut" }}
+            className="absolute top-[52%] left-[19%] z-20 h-16 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#FFF7D6] via-[#FFC629]/55 to-transparent blur-md"
+          />
+
+          {/* Wet-Floor Reflection (Flipped, Masked, 25% opacity) */}
+          <img
+            src={heroCarImg}
+            alt=""
+            className="pointer-events-none -mt-6 w-full origin-top -scale-y-100 object-contain opacity-25 mix-blend-screen"
+            style={{
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 65%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 65%)",
+            }}
+          />
+        </motion.div>
       </motion.div>
 
       {/* Studio Vignette & Readability Overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-0 z-[3]"
         style={{
           background:
-            "radial-gradient(circle at 75% 45%, rgba(255,198,41,0.14), transparent 48%), linear-gradient(90deg, rgba(11,14,16,0.97) 0%, rgba(11,14,16,0.84) 52%, rgba(11,14,16,0.42) 100%)",
+            "radial-gradient(circle at 75% 45%, rgba(255,198,41,0.12), transparent 50%), linear-gradient(90deg, rgba(11,14,16,0.97) 0%, rgba(11,14,16,0.82) 48%, rgba(11,14,16,0.22) 100%)",
         }}
       />
 
-      {/* Subtle Floating Foam Bubbles & Gold Sparkles */}
-      <div className="pointer-events-none absolute inset-0 z-[2]">
+      {/* Layer 5: Water Mist Particles */}
+      <div className="pointer-events-none absolute inset-0 z-[4]">
         <FloatingParticles />
       </div>
 
@@ -72,14 +156,14 @@ export default function Hero({ ready = true }) {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, delay: 1.0 }}
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F23A]/35 bg-[#0B0E10]/80 px-4 py-1.5 text-xs font-semibold text-[#B6F23A] backdrop-blur-md"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#B6F23A]" />
             Pick &amp; Drop Available in Natham
           </motion.div>
 
-          {/* Split-Text Headline Reveal */}
+          {/* Split-Text Headline Reveal (after car settles) */}
           <h1 className="font-display text-3xl leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             {HEADLINE_WORDS.map((word, idx) => {
               const isGold = word === "Luxury," || word === "Shine";
@@ -89,8 +173,8 @@ export default function Hero({ ready = true }) {
                     initial={{ y: "110%", opacity: 0 }}
                     animate={ready ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
                     transition={{
-                      duration: 0.65,
-                      delay: 0.1 + idx * 0.06,
+                      duration: 0.6,
+                      delay: 1.05 + idx * 0.055,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={`inline-block ${
@@ -109,8 +193,8 @@ export default function Hero({ ready = true }) {
           {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.65, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-base font-medium text-slate-200 sm:text-lg"
           >
             {BUSINESS_INFO.subtitle} —{" "}
@@ -119,8 +203,8 @@ export default function Hero({ ready = true }) {
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.65, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
             className="mt-2 max-w-xl text-sm text-slate-300"
           >
             Near JPM Lodge, Natham. Studio-grade snow foam wash, swirl-free
@@ -130,8 +214,8 @@ export default function Hero({ ready = true }) {
           {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.65, delay: 1.65, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
             <MagneticButton

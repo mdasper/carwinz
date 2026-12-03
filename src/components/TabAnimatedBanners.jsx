@@ -11,7 +11,7 @@ function BannerShell({ badge, title, highlight, subtitle, ctaText, waMessage, ri
           initial={{ opacity: 0, y: 28, scale: 0.985 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-12"
         >
           <div className="grid items-center gap-10 lg:grid-cols-12">

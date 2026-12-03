@@ -47,22 +47,46 @@
   }
 }
 
-/* Subtle film grain overlay */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 45;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+/* Glassmorphism card: 8px blur on desktop, solid #12171A below 768px */
+.glass-card {
+  background: linear-gradient(145deg, rgba(18, 23, 26, 0.9), rgba(11, 14, 16, 0.95));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Glassmorphism card */
-.glass-card {
-  background: linear-gradient(145deg, rgba(18, 23, 26, 0.88), rgba(11, 14, 16, 0.94));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+@media (max-width: 767px) {
+  .glass-card {
+    background: #12171A;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* WhatsApp button lime ring pulse every 8 seconds */
+@keyframes wa-lime-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  16% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.wa-lime-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #B6F23A;
+  animation: wa-lime-ring 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
 }
 
 .glass-card-hover {
@@ -206,6 +230,28 @@
 .animate-sparkle {
   animation: sparkle-twinkle var(--sparkle-duration, 3s) ease-in-out infinite;
   animation-delay: var(--sparkle-delay, 0s);
+}
+
+/* Rotating conic-gradient gold border via CSS @property */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-border-angle {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.conic-gold-border {
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(18, 23, 26, 0.94), rgba(11, 14, 16, 0.98)) padding-box,
+    conic-gradient(from var(--border-angle), rgba(255, 198, 41, 0.15) 0deg, #FFC629 70deg, #FFD95A 110deg, rgba(255, 198, 41, 0.15) 180deg, rgba(255, 198, 41, 0.15) 360deg) border-box;
+  animation: spin-border-angle 4.5s linear infinite;
 }
 
 /* Custom scrollbar */

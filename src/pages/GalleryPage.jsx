@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cpu, Droplets, ShieldCheck, Sparkles, X, ZoomIn } from "lucide-react";
 import PageHeader from "../components/PageHeader";
@@ -35,6 +35,15 @@ const STUDIO_SPECS = [
 export default function GalleryPage() {
   const [activeCat, setActiveCat] = useState("All");
   const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
 
   const filtered =
     activeCat === "All"
@@ -88,9 +97,10 @@ export default function GalleryPage() {
             {filtered.map((item) => (
               <motion.button
                 key={item.id}
-                layout
+                layoutId={`gallery-card-${item.id}`}
                 type="button"
                 onClick={() => item.src && setSelected(item)}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={`glass-card image-shine group relative overflow-hidden rounded-3xl text-left ${
                   activeCat === "All" ? item.span : "md:col-span-2"
                 }`}
@@ -177,9 +187,8 @@ export default function GalleryPage() {
             className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
+              layoutId={`gallery-card-${selected.id}`}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-4xl overflow-hidden rounded-3xl border border-[#FFC629]/40 bg-[#14181A]"
             >

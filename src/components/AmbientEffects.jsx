@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 const BUBBLES = Array.from({ length: 8 }, (_, i) => ({
   id: i,
@@ -18,12 +19,18 @@ const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
 }));
 
 export function CustomCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [hovering, setHovering] = useState(false);
   const [enabled, setEnabled] = useState(false);
+  const rawX = useMotionValue(-100);
+  const rawY = useMotionValue(-100);
+  const rawScale = useMotionValue(1);
+
+  const x = useSpring(rawX, { stiffness: 450, damping: 32 });
+  const y = useSpring(rawY, { stiffness: 450, damping: 32 });
+  const scale = useSpring(rawScale, { stiffness: 320, damping: 24 });
 
   useEffect(() => {
     const isTouch =
+      window.innerWidth < 1024 ||
       window.matchMedia("(pointer: coarse)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (isTouch) return;
@@ -31,35 +38,29 @@ export function CustomCursor() {
     setEnabled(true);
 
     const onMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      const target = e.target;
+      rawX.set(e.clientX);
+      rawY.set(e.clientY);
       const isInteractive = Boolean(
-        target?.closest("a, button, input, select, textarea, [data-cursor='pointer']")
+        e.target?.closest("a, button, input, select, textarea, [data-cursor='pointer']")
       );
-      setHovering(isInteractive);
+      rawScale.set(isInteractive ? 1.55 : 1);
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
-  }, []);
+  }, [rawX, rawY, rawScale]);
 
   if (!enabled) return null;
 
   return (
     <>
-      <div
-        className="pointer-events-none fixed z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFC629]/80 transition-transform duration-150 ease-out"
-        style={{
-          left: pos.x,
-          top: pos.y,
-          width: hovering ? 44 : 28,
-          height: hovering ? 44 : 28,
-          backgroundColor: hovering ? "rgba(255, 198, 41, 0.12)" : "transparent",
-        }}
+      <motion.div
+        className="pointer-events-none fixed z-[90] h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFC629]/80"
+        style={{ left: x, top: y, scale }}
       />
-      <div
+      <motion.div
         className="pointer-events-none fixed z-[90] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFC629] shadow-[0_0_10px_#FFC629]"
-        style={{ left: pos.x, top: pos.y }}
+        style={{ left: rawX, top: rawY }}
       />
     </>
   );

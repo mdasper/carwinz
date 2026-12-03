@@ -8,6 +8,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { WHY_CHOOSE_US } from "../data";
+import { HeadingReveal } from "./MotionReveal";
 
 const ICON_MAP = {
   UserCheck,
@@ -26,9 +27,13 @@ export default function WhyChooseUs() {
           <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
             The Car Winz Standard
           </span>
-          <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-            Why Car Owners <span className="text-[#FFC629]">Choose Us</span>
-          </h2>
+          <div className="mt-2 flex justify-center">
+            <HeadingReveal>
+              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+                Why Car Owners <span className="text-[#FFC629]">Choose Us</span>
+              </h2>
+            </HeadingReveal>
+          </div>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

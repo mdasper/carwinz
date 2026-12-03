@@ -1,13 +1,54 @@
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
 import { BEFORE_AFTER_ITEMS } from "../data";
+import { HeadingReveal } from "./MotionReveal";
 
 function ComparisonSlider({ item }) {
   const [position, setPosition] = useState(50);
+  const [interacted, setInteracted] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.35 });
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    if (!isInView || interacted) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const start = performance.now();
+    const duration = 1700;
+
+    const animateSweep = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      // Smooth sine sweep: 50 -> 26 -> 74 -> 50
+      const next = 50 - Math.sin(t * Math.PI * 2) * 24;
+      setPosition(next);
+
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(animateSweep);
+      } else {
+        setPosition(50);
+        setShowHint(true);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(animateSweep);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [isInView, interacted]);
+
+  const stopDemo = () => {
+    if (!interacted) {
+      setInteracted(true);
+      setShowHint(false);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    }
+  };
 
   const updatePosition = (clientX) => {
+    stopDemo();
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
@@ -80,6 +121,16 @@ function ComparisonSlider({ item }) {
           <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0B0E10] bg-[#B6F23A] text-[#0B0E10] shadow-lg">
             <MoveHorizontal className="h-4 w-4" />
           </div>
+
+          {showHint && !interacted && (
+            <motion.span
+              animate={{ opacity: [0.55, 1, 0.55], scale: [0.95, 1.05, 0.95] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+              className="absolute top-[64%] left-1/2 -translate-x-1/2 rounded-full bg-[#0B0E10]/90 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#B6F23A] uppercase shadow"
+            >
+              Drag
+            </motion.span>
+          )}
         </div>
       </div>
 
@@ -89,7 +140,10 @@ function ComparisonSlider({ item }) {
         min={5}
         max={95}
         value={Math.round(position)}
-        onChange={(e) => setPosition(Number(e.target.value))}
+        onChange={(e) => {
+          stopDemo();
+          setPosition(Number(e.target.value));
+        }}
         aria-label={`Compare ${item.title}`}
         className="mt-3 w-full accent-[#B6F23A]"
       />
@@ -111,23 +165,22 @@ export default function BeforeAfterSection() {
       className="bg-[#14181A] py-24"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center"
-        >
+        <div className="mb-12 text-center">
           <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
             Real Transformation
           </span>
-          <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-            Before & <span className="text-[#FFC629]">After</span>
-          </h2>
+          <div className="mt-2 flex justify-center">
+            <HeadingReveal>
+              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+                Before & <span className="text-[#FFC629]">After</span>
+              </h2>
+            </HeadingReveal>
+          </div>
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
-            Drag the gold slider across each bay transformation to see the
+            Drag the slider across each bay transformation to see the
             difference Car Winz detailing makes.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-7 md:grid-cols-3">
           {BEFORE_AFTER_ITEMS.map((item) => (
