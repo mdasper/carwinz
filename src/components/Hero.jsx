@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, MessageCircle } from "lucide-react";
@@ -20,6 +20,9 @@ const HEADLINE_WORDS = [
 
 export default function Hero({ ready = true }) {
   const parallaxDisabled = useRef(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -34,9 +37,13 @@ export default function Hero({ ready = true }) {
   const carY = useTransform(smoothY, [-1, 1], [-10, 10]);
 
   useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
     parallaxDisabled.current =
       window.matchMedia("(pointer: coarse)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   const handleMouseMove = (e) => {
@@ -90,10 +97,10 @@ export default function Hero({ ready = true }) {
         />
       </motion.div>
 
-      {/* Layer 3 & 4: 2.5D Car Cutout + Wet-Floor Reflection + Headlight Flash */}
+      {/* Layer 3 & 4: 2.5D Car Cutout + Wet-Floor Reflection + Headlight Flash (Desktop only) */}
       <motion.div
         style={{ x: carX, y: carY }}
-        className="pointer-events-none absolute right-[-12%] bottom-[6%] z-[2] w-[96%] max-w-4xl sm:right-[-4%] sm:bottom-[8%] lg:w-[62%] will-change-transform"
+        className="pointer-events-none absolute right-[-4%] bottom-[8%] z-[2] hidden w-[62%] max-w-4xl will-change-transform md:block"
         aria-hidden="true"
       >
         <motion.div
@@ -156,14 +163,14 @@ export default function Hero({ ready = true }) {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.5, delay: 1.0 }}
+            transition={{ duration: 0.45, delay: isMobile ? 0 : 1.0 }}
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B6F23A]/35 bg-[#0B0E10]/80 px-4 py-1.5 text-xs font-semibold text-[#B6F23A] backdrop-blur-md"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#B6F23A]" />
             Pick &amp; Drop Available in Natham
           </motion.div>
 
-          {/* Split-Text Headline Reveal (after car settles) */}
+          {/* Split-Text Headline Reveal (immediate on mobile, after car settles on desktop) */}
           <h1 className="font-display text-3xl leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
             {HEADLINE_WORDS.map((word, idx) => {
               const isGold = word === "Luxury," || word === "Shine";
@@ -173,8 +180,8 @@ export default function Hero({ ready = true }) {
                     initial={{ y: "110%", opacity: 0 }}
                     animate={ready ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
                     transition={{
-                      duration: 0.6,
-                      delay: 1.05 + idx * 0.055,
+                      duration: isMobile ? 0.45 : 0.6,
+                      delay: isMobile ? idx * 0.03 : 1.05 + idx * 0.055,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className={`inline-block ${
@@ -192,9 +199,13 @@ export default function Hero({ ready = true }) {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ duration: 0.65, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{
+              duration: 0.5,
+              delay: isMobile ? 0.15 : 1.45,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mt-5 text-base font-medium text-slate-200 sm:text-lg"
           >
             {BUSINESS_INFO.subtitle} —{" "}
@@ -202,9 +213,13 @@ export default function Hero({ ready = true }) {
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ duration: 0.65, delay: 1.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{
+              duration: 0.5,
+              delay: isMobile ? 0.2 : 1.55,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mt-2 max-w-xl text-sm text-slate-300"
           >
             Near JPM Lodge, Natham. Studio-grade snow foam wash, swirl-free
@@ -213,9 +228,13 @@ export default function Hero({ ready = true }) {
 
           {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.65, delay: 1.65, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{
+              duration: 0.5,
+              delay: isMobile ? 0.25 : 1.65,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
             <MagneticButton
