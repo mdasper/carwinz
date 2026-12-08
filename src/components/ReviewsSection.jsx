@@ -2,12 +2,17 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { REVIEWS } from "../data";
+import gallery4Img from "../assets/gallery-4.webp";
+import foamWashImg from "../assets/foam-wash.jpg";
+import signatureWashImg from "../assets/signature-wash.jpg";
+import wheelAlignImg from "../assets/wheel-alignment.jpg";
+import interiorCleanImg from "../assets/interior-clean.jpg";
 
 const SIDE_AVATARS = [
-  { idx: 0, pos: "left-[4%] top-[24%] h-16 w-16", delay: 0 },
-  { idx: 1, pos: "left-[8%] bottom-[16%] h-14 w-14", delay: 0.4 },
-  { idx: 2, pos: "right-[7%] top-[22%] h-14 w-14", delay: 0.2 },
-  { idx: 3, pos: "right-[5%] bottom-[14%] h-20 w-20", delay: 0.6 },
+  { idx: 0, img: foamWashImg, pos: "left-[4%] top-[22%] h-16 w-16", delay: 0 },
+  { idx: 1, img: wheelAlignImg, pos: "left-[8%] bottom-[15%] h-14 w-14", delay: 0.4 },
+  { idx: 2, img: interiorCleanImg, pos: "right-[7%] top-[20%] h-14 w-14", delay: 0.2 },
+  { idx: 3, img: signatureWashImg, pos: "right-[5%] bottom-[13%] h-20 w-20", delay: 0.6 },
 ];
 
 export default function ReviewsSection() {
@@ -31,10 +36,27 @@ export default function ReviewsSection() {
       onMouseLeave={() => setPaused(false)}
       className="relative overflow-hidden border-y border-slate-200 bg-white py-24"
     >
+      {/* Subtle Car Studio Background Image with Soft White Wash */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src={gallery4Img}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-center opacity-[0.11]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at center, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.92) 70%, rgba(255,255,255,0.97) 100%)",
+          }}
+        />
+      </div>
+
       {/* Subtle Dotted Pattern Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 opacity-[0.3]"
         style={{
           backgroundImage:
             "radial-gradient(#CBD5E1 1.25px, transparent 1.25px)",
@@ -42,15 +64,10 @@ export default function ReviewsSection() {
         }}
       />
 
-      {/* Decorative Floating Side Avatars & Geometric Accents (Desktop) */}
+      {/* Floating Circular Car Service Thumbnails & Geometric Accents (Desktop) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         {SIDE_AVATARS.map((item) => {
           const rev = REVIEWS[item.idx % REVIEWS.length];
-          const initials = rev.name
-            .split(" ")
-            .map((n) => n[0])
-            .join("")
-            .slice(0, 2);
           const isSelected = active === item.idx;
 
           return (
@@ -66,15 +83,20 @@ export default function ReviewsSection() {
                 ease: "easeInOut",
               }}
               aria-label={`View review by ${rev.name}`}
-              className={`pointer-events-auto absolute flex items-center justify-center rounded-full border-2 font-display text-sm font-extrabold shadow-lg transition-all duration-300 ${
+              className={`pointer-events-auto absolute overflow-hidden rounded-full border-2 shadow-lg transition-all duration-300 ${
                 item.pos
               } ${
                 isSelected
-                  ? "scale-110 border-[#FFC629] bg-[#FFC629] text-[#0F172A] ring-4 ring-[#FFC629]/25"
-                  : "border-white bg-[#0F172A] text-white hover:scale-105 hover:border-[#FFC629]"
+                  ? "scale-110 border-[#FFC629] ring-4 ring-[#FFC629]/30"
+                  : "border-white hover:scale-105 hover:border-[#FFC629]"
               }`}
             >
-              {initials}
+              <img
+                src={item.img}
+                alt={rev.car}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
             </motion.button>
           );
         })}
@@ -98,7 +120,7 @@ export default function ReviewsSection() {
         </h2>
 
         {/* Quote Speech-Bubble Icon */}
-        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#FFC629] bg-[#FFC629]/10 text-[#D99B00]">
+        <div className="mx-auto mt-8 flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#FFC629] bg-[#FFC629]/15 text-[#D99B00] shadow-xs">
           <Quote className="h-5 w-5" />
         </div>
 
@@ -112,7 +134,7 @@ export default function ReviewsSection() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="text-base leading-relaxed font-medium text-slate-600 sm:text-lg">
+              <p className="text-base leading-relaxed font-medium text-slate-700 sm:text-lg">
                 “{current.text}”
               </p>
 
