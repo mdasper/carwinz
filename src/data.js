@@ -547,50 +547,70 @@ export const GALLERY_ITEMS = [
 ];
 
 // [PASTE 5–6 REAL REVIEWS HERE] — Placeholder reviews ready to replace
-export const REVIEWS = [
+export const testimonials = [
   {
     id: 1,
     name: "Karthik Raja",
     car: "Hyundai Creta",
+    service: "Snow Foam + Interior Clean",
     rating: 5,
     text: "Best car wash near JPM Lodge in Natham! The snow foam wash and interior cleaning made my Creta look brand new.",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
   {
     id: 2,
     name: "Senthil Kumar",
     car: "Maruti Swift",
+    service: "3D Wheel Alignment + Wash",
     rating: 5,
     text: "Got my wheel alignment and full cleaning done here. Steering feels super smooth now and the staff is very polite.",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
   {
     id: 3,
     name: "Aravindhan M",
     car: "Toyota Innova Crysta",
+    service: "Pick-and-Drop Service",
     rating: 5,
     text: "Their pick-and-drop service is a lifesaver. Picked up from home in the morning and delivered spotless before evening.",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
   {
     id: 4,
     name: "Praveen Kumar",
     car: "Honda City",
+    service: "Full Car Detailing",
     rating: 5,
     text: "Very neat studio setup and genuine products. No swirl marks on my black Honda City — truly redefining luxury!",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
   {
     id: 5,
     name: "Vigneshwaran S",
     car: "Tata Nexon",
+    service: "Normal Water Wash",
     rating: 5,
-    text: "Transparent pricing and quick turnaround. Easily the most reliable cars-only care center in Natham, Dindigul.",
+    text: "Transparent pricing and quick turnaround. Easily the most reliable car care center in Natham, Dindigul.",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
   {
     id: 6,
     name: "Deepak Raj",
     car: "Mahindra XUV700",
+    service: "Signature Wash",
     rating: 5,
     text: "Signature wash gave an insane gloss finish. Worth every rupee for SUV owners who care about their paint.",
+    avatar: "",
+    bg: "/images/testimonial-bg.jpg",
   },
 ];
+
+export const REVIEWS = testimonials;
 
 export const FAQS = [
   {
