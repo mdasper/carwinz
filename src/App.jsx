@@ -52,12 +52,12 @@ function FoamWipeOverlay({ routeKey }) {
       className="pointer-events-none fixed inset-0 z-[75] overflow-hidden"
       aria-hidden="true"
     >
-      {/* Gold-to-charcoal diagonal shutter */}
+      {/* Gold-to-light diagonal shutter */}
       <motion.div
         initial={{ x: "-125%", skewX: -14 }}
         animate={{ x: ["-125%", "0%", "125%"] }}
         transition={{ duration: 0.52, times: [0, 0.48, 1], ease: [0.77, 0, 0.175, 1] }}
-        className="absolute inset-y-0 -left-1/4 w-[150%] bg-gradient-to-r from-[#0B0E10] via-[#FFC629]/35 to-[#12171A] backdrop-blur-md"
+        className="absolute inset-y-0 -left-1/4 w-[150%] bg-gradient-to-r from-white via-[#FFC629]/35 to-[#F8FAFC] backdrop-blur-md"
       />
 
       {/* Center logo flash */}
@@ -167,7 +167,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop onResetScroll={resetScrollToTop} />
-        <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0B0E10] text-white">
+        <div className="relative min-h-screen w-full overflow-x-hidden bg-white text-[#0F172A]">
           {loading && <Preloader onDone={() => setLoading(false)} />}
           <ScrollProgressBar />
 

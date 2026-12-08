@@ -38,7 +38,7 @@ export default function StatsStrip() {
   return (
     <section
       id="stats"
-      className="relative z-10 border-y border-[#FFC629]/20 bg-[#181D20] py-10"
+      className="relative z-10 border-y border-slate-200 bg-[#F8FAFC] py-10"
     >
       <div className="grid w-full grid-cols-2 gap-6 px-4 sm:px-8 lg:grid-cols-4 lg:px-12">
         {STATS.map((stat, idx) => (
@@ -50,15 +50,15 @@ export default function StatsStrip() {
             transition={{ duration: 0.5, delay: idx * 0.08 }}
             className="glass-card rounded-2xl p-5 text-center"
           >
-            <div className="font-display text-3xl font-extrabold text-[#FFC629] sm:text-4xl">
+            <div className="font-display text-3xl font-extrabold text-[#D99B00] sm:text-4xl">
               <AnimatedCounter
                 value={stat.value}
                 decimals={stat.decimals}
                 suffix={stat.suffix}
               />
             </div>
-            <p className="mt-1 text-sm font-semibold text-white">{stat.label}</p>
-            <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
+            <p className="mt-1 text-sm font-semibold text-[#0F172A]">{stat.label}</p>
+            <p className="mt-0.5 text-xs text-slate-500">{stat.note}</p>
           </motion.div>
         ))}
       </div>

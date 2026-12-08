@@ -21,19 +21,19 @@ export default function FaqPage() {
       <SupportPulseAnimatedBanner />
 
       {/* Extra Section: About Car Winz Car Care */}
-      <section className="w-full bg-[#181D20] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="glass-card rounded-3xl p-8 sm:p-12">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               About Our Studio
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
               Redefining Luxury Car Care in{" "}
-              <span className="text-[#FFC629]">Natham, Dindigul</span>
+              <span className="text-[#D99B00]">Natham, Dindigul</span>
             </h2>
-            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-4 max-w-4xl text-sm leading-relaxed text-slate-600 sm:text-base">
               Located conveniently near JPM Lodge in Natham, {BUSINESS_INFO.name} was
-              built with one clear mission: bringing metropolitan-grade detailing,
+              built with one clear mission: bringing studio-grade detailing,
               pH-neutral snow foam washing, and computerized 3D wheel alignment to
               car owners across Natham and Dindigul — with honest pricing and
               personal attention to every vehicle.

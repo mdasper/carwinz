@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
-import { BUSINESS_INFO, buildWhatsAppUrl } from "../data";
+import { Clock, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
+import { BUSINESS_INFO, buildWhatsAppUrl, isStudioOpenNow } from "../data";
 import MagneticButton from "./MagneticButton";
 
 function BannerShell({ badge, title, highlight, subtitle, ctaText, waMessage, rightVisual }) {
   return (
-    <section className="relative w-full overflow-hidden border-y border-[#FFC629]/25 bg-gradient-to-r from-[#14181A] via-[#20262A] to-[#14181A] py-16">
+    <section className="relative w-full overflow-hidden border-y border-slate-200 bg-[#F8FAFC] py-16">
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 28, scale: 0.985 }}
+          initial={{ opacity: 0, y: 24, scale: 0.99 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -17,13 +17,13 @@ function BannerShell({ badge, title, highlight, subtitle, ctaText, waMessage, ri
           <div className="grid items-center gap-10 lg:grid-cols-12">
             {/* Left Copy & CTAs */}
             <div className="lg:col-span-6">
-              <span className="inline-block rounded-full bg-[#FFC629]/15 px-3.5 py-1 text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+              <span className="inline-block rounded-full border border-[#FFC629]/50 bg-[#FFC629]/15 px-3.5 py-1 text-xs font-bold tracking-widest text-[#9A6E00] uppercase">
                 {badge}
               </span>
-              <h2 className="font-display mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
-                {title} <span className="text-[#FFC629]">{highlight}</span>
+              <h2 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl lg:text-4xl">
+                {title} <span className="text-[#D99B00]">{highlight}</span>
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {subtitle}
               </p>
 
@@ -32,7 +32,7 @@ function BannerShell({ badge, title, highlight, subtitle, ctaText, waMessage, ri
                   href={`tel:+${BUSINESS_INFO.phoneRaw}`}
                   className="btn-lime-ghost inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs uppercase"
                 >
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-4 w-4 text-[#D99B00]" />
                   Call Now
                 </a>
                 <MagneticButton
@@ -75,24 +75,20 @@ export function FoamWashAnimatedBanner() {
       ctaText="Book Foam Wash"
       waMessage="Hi Car Winz Car Care! I'd like to book a Snow Foam Wash."
       rightVisual={
-        <div className="grid grid-cols-2 gap-3.5 rounded-2xl border border-white/10 bg-[#111517]/90 p-5">
+        <div className="grid grid-cols-2 gap-3.5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
           {stages.map((st, idx) => (
             <motion.div
               key={st.name}
               animate={{
-                borderColor: [
-                  "rgba(255,255,255,0.08)",
-                  "rgba(255,198,41,0.65)",
-                  "rgba(255,255,255,0.08)",
-                ],
+                borderColor: ["#E2E8F0", "#FFC629", "#E2E8F0"],
               }}
               transition={{ duration: 4, repeat: Infinity, delay: idx * 1 }}
-              className="rounded-xl border bg-[#191F23] p-4"
+              className="rounded-xl border bg-white p-4 shadow-xs"
             >
-              <span className="font-mono text-[10px] font-bold text-[#FFC629] uppercase">
+              <span className="font-mono text-[10px] font-bold text-[#D99B00] uppercase">
                 Stage 0{idx + 1} • {st.pct}
               </span>
-              <p className="mt-1 text-sm font-bold text-white">{st.name}</p>
+              <p className="mt-1 text-sm font-bold text-[#0F172A]">{st.name}</p>
             </motion.div>
           ))}
         </div>
@@ -119,13 +115,13 @@ export function LaserAlignmentAnimatedBanner() {
       ctaText="Book 3D Alignment"
       waMessage="Hi Car Winz Car Care! I'd like to book Computerized Wheel Alignment."
       rightVisual={
-        <div className="rounded-2xl border border-[#FFC629]/25 bg-[#111517]/90 p-5">
-          <div className="mb-3 flex items-center justify-between text-xs font-mono text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
+          <div className="mb-3 flex items-center justify-between font-mono text-xs text-slate-500">
             <span>3D OPTICAL TELEMETRY</span>
             <motion.span
               animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 1.8, repeat: Infinity }}
-              className="text-emerald-400"
+              className="font-bold text-emerald-600"
             >
               ● LASER LOCKED
             </motion.span>
@@ -134,15 +130,15 @@ export function LaserAlignmentAnimatedBanner() {
             {wheels.map((w) => (
               <div
                 key={w.pos}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#191F23] px-4 py-3"
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs"
               >
                 <div>
-                  <p className="text-[11px] text-slate-400">{w.pos}</p>
-                  <p className="font-mono text-base font-extrabold text-[#FFC629]">
+                  <p className="text-[11px] text-slate-500">{w.pos}</p>
+                  <p className="font-mono text-base font-extrabold text-[#D99B00]">
                     {w.val}
                   </p>
                 </div>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
                   {w.status}
                 </span>
               </div>
@@ -165,12 +161,12 @@ export function PolishShineAnimatedBanner() {
       ctaText="Book Detailing"
       waMessage="Hi Car Winz Car Care! I'd like to book Full Car Detailing."
       rightVisual={
-        <div className="rounded-2xl border border-white/10 bg-[#111517]/90 p-6 space-y-5">
+        <div className="space-y-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">
-              Paint Clarity & Gloss Index
+            <span className="text-xs font-bold tracking-wider text-slate-700 uppercase">
+              Paint Clarity &amp; Gloss Index
             </span>
-            <Sparkles className="h-5 w-5 text-[#FFC629]" />
+            <Sparkles className="h-5 w-5 text-[#D99B00]" />
           </div>
 
           {[
@@ -180,17 +176,17 @@ export function PolishShineAnimatedBanner() {
           ].map((metric, idx) => (
             <div key={metric.label}>
               <div className="mb-1.5 flex justify-between text-xs">
-                <span className="text-slate-300">{metric.label}</span>
-                <span className="font-mono font-bold text-[#FFC629]">
+                <span className="text-slate-600">{metric.label}</span>
+                <span className="font-mono font-bold text-[#D99B00]">
                   {metric.pct}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-slate-200">
                 <motion.div
                   initial={{ width: "20%" }}
                   whileInView={{ width: metric.pct }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.2, delay: idx * 0.2 }}
+                  transition={{ duration: 0.65, delay: idx * 0.12 }}
                   className="h-full rounded-full bg-gradient-to-r from-[#E0A800] via-[#FFC629] to-[#FFD95A]"
                 />
               </div>
@@ -219,22 +215,22 @@ export function ValuePackageAnimatedBanner() {
       ctaText="Get Exact Quote"
       waMessage="Hi Car Winz Car Care! Please share your best combo quote for my car."
       rightVisual={
-        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#111517]/90 p-5">
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
           {rates.map((r, idx) => (
             <motion.div
               key={r.name}
               initial={{ opacity: 0, x: 16 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.12 }}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-[#191F23] px-4 py-3"
+              transition={{ delay: idx * 0.1 }}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs"
             >
-              <span className="text-sm font-bold text-white">{r.name}</span>
+              <span className="text-sm font-bold text-[#0F172A]">{r.name}</span>
               <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="rounded bg-[#FFC629]/15 px-2.5 py-1 font-bold text-[#FFC629]">
+                <span className="rounded bg-[#FFC629]/20 px-2.5 py-1 font-bold text-[#9A6E00]">
                   {r.sedan}
                 </span>
-                <span className="rounded bg-white/10 px-2.5 py-1 font-bold text-slate-200">
+                <span className="rounded bg-slate-100 px-2.5 py-1 font-bold text-slate-700">
                   {r.suv}
                 </span>
               </div>
@@ -264,22 +260,22 @@ export function StudioBayAnimatedBanner() {
       ctaText="Book Studio Visit"
       waMessage="Hi Car Winz Car Care! I saw your gallery and want to book a service."
       rightVisual={
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#111517]/90 p-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:grid-cols-2">
           {bays.map((b, idx) => (
             <div
               key={b.bay}
-              className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#191F23] p-3.5"
+              className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs"
             >
               <motion.span
                 animate={{ opacity: [0.35, 1, 0.35] }}
                 transition={{ duration: 1.8, repeat: Infinity, delay: idx * 0.35 }}
-                className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#FFC629] shadow-[0_0_8px_#FFC629]"
+                className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#FFC629]"
               />
               <div>
-                <p className="font-mono text-[10px] font-bold text-[#FFC629] uppercase">
+                <p className="font-mono text-[10px] font-bold text-[#D99B00] uppercase">
                   {b.bay}
                 </p>
-                <p className="text-xs font-semibold text-white">{b.work}</p>
+                <p className="text-xs font-semibold text-[#0F172A]">{b.work}</p>
               </div>
             </div>
           ))}
@@ -300,12 +296,12 @@ export function SupportPulseAnimatedBanner() {
       ctaText="Ask on WhatsApp"
       waMessage="Hi Car Winz Car Care! I have a question about a service for my car."
       rightVisual={
-        <div className="space-y-3 rounded-2xl border border-white/10 bg-[#111517]/90 p-5">
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#1F2528] px-4 py-3 text-xs text-slate-200"
+            className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm border border-slate-200 bg-white px-4 py-3 text-xs text-slate-700 shadow-xs"
           >
             Hi! Is a slot available today for Full Cleaning + Wheel Alignment?
           </motion.div>
@@ -313,14 +309,14 @@ export function SupportPulseAnimatedBanner() {
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.25 }}
-            className="max-w-[88%] rounded-2xl rounded-tl-sm border border-[#FFC629]/35 bg-[#FFC629]/12 px-4 py-3 text-xs text-white"
+            transition={{ delay: 0.2 }}
+            className="max-w-[88%] rounded-2xl rounded-tl-sm border border-[#FFC629]/50 bg-[#FFC629]/15 px-4 py-3 text-xs text-[#0F172A]"
           >
-            <span className="mb-1 block font-bold text-[#FFC629]">
+            <span className="mb-1 block font-bold text-[#9A6E00]">
               Car Winz Car Care
             </span>
             Yes! Drive in near JPM Lodge, Natham, or share your location for
-            free Pick & Drop.
+            Pick &amp; Drop.
           </motion.div>
         </div>
       }
@@ -330,6 +326,8 @@ export function SupportPulseAnimatedBanner() {
 
 /* 7. Contact Tab: Live Studio Hours & Location Card */
 export function RouteGuideAnimatedBanner() {
+  const open = isStudioOpenNow();
+
   return (
     <BannerShell
       badge="Easy To Reach"
@@ -339,24 +337,32 @@ export function RouteGuideAnimatedBanner() {
       ctaText="Get Directions"
       waMessage="Hi Car Winz Car Care! Please share your live Google Maps location pin."
       rightVisual={
-        <div className="space-y-3.5 rounded-2xl border border-white/10 bg-[#111517]/90 p-6">
+        <div className="space-y-3.5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
           <div className="flex items-center gap-3">
-            <MapPin className="h-5 w-5 text-[#FFC629]" />
+            <MapPin className="h-5 w-5 text-[#D99B00]" />
             <div>
-              <p className="text-sm font-bold text-white">Near JPM Lodge</p>
-              <p className="text-xs text-slate-400">Natham, Dindigul, Tamil Nadu</p>
+              <p className="text-sm font-bold text-[#0F172A]">Near JPM Lodge</p>
+              <p className="text-xs text-slate-500">Natham, Dindigul, Tamil Nadu</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Clock className="h-5 w-5 text-[#FFC629]" />
+            <Clock className="h-5 w-5 text-[#D99B00]" />
             <div>
-              <p className="text-sm font-bold text-white">{BUSINESS_INFO.timings}</p>
-              <p className="text-xs text-slate-400">Monday to Saturday</p>
+              <p className="text-sm font-bold text-[#0F172A]">{BUSINESS_INFO.timings}</p>
+              <p className="text-xs text-slate-500">Monday to Saturday</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#B6F23A]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#B6F23A]" />
-            Open Now • Walk-ins &amp; Pre-booked Slots Welcome
+          <div
+            className={`flex items-center gap-2 pt-1 text-xs font-semibold ${
+              open ? "text-emerald-600" : "text-amber-600"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                open ? "animate-pulse bg-emerald-500" : "bg-amber-500"
+              }`}
+            />
+            {open ? "Open Now" : "Closed • Opens 9:30 AM"} • Walk-ins &amp; Pre-booked Slots Welcome
           </div>
         </div>
       }

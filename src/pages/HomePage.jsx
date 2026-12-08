@@ -1,64 +1,20 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Droplets, Gauge, Images, IndianRupee, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Droplets, Gauge, Sparkles } from "lucide-react";
 import Hero from "../components/Hero";
 import StatsStrip from "../components/StatsStrip";
+import BeforeAfterSection from "../components/BeforeAfterSection";
 import PickAndDropBanner from "../components/PickAndDropBanner";
-import WhyChooseUs from "../components/WhyChooseUs";
 import ReviewsSection from "../components/ReviewsSection";
-import { SmoothFadeUp, SmoothHoverCard } from "../components/MotionReveal";
+import { SmoothHoverCard, HeadingReveal } from "../components/MotionReveal";
+import { SERVICES } from "../data";
+import detailingImg from "../assets/detailing-polish.jpg";
 
-const EXPLORE_CARDS = [
-  {
-    title: "7 Specialized Car Services",
-    desc: "Normal Water Wash, Full Cleaning, Snow Foam, Signature Wash, Full Detailing & Pick-and-Drop.",
-    to: "/services",
-    icon: Sparkles,
-    cta: "Explore Services",
-  },
-  {
-    title: "3D Laser Wheel Alignment",
-    desc: "Computerized camber, caster & toe calibration for smoother steering and longer tyre life.",
-    to: "/alignment",
-    icon: Gauge,
-    cta: "View Alignment",
-  },
-  {
-    title: "Sedan & SUV Pricing",
-    desc: "Transparent upfront rates starting at ₹500 with custom detailing & alignment quotes.",
-    to: "/pricing",
-    icon: IndianRupee,
-    cta: "Check Pricing",
-  },
-  {
-    title: "Transformations & Gallery",
-    desc: "Interactive Before/After sliders and real studio bay showcase from Natham.",
-    to: "/before-after",
-    icon: Images,
-    cta: "See Results",
-  },
-];
+const FEATURED_SERVICES = SERVICES.slice(0, 4);
 
-const STUDIO_STANDARDS = [
-  {
-    icon: Droplets,
-    title: "pH-7.0 Snow Foam",
-    detail: "Safe for factory clear coats and waxed finishes without stripping gloss.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "1200 GSM Microfiber",
-    detail: "Separate color-coded plush towels for paint, glass, interiors, and alloys.",
-  },
-  {
-    icon: Gauge,
-    title: "3D Optical Sensors",
-    detail: "0.02° alignment precision with digital before & after geometry reports.",
-  },
-  {
-    icon: Sparkles,
-    title: "Studio Light Check",
-    detail: "Every car passes a 360° high-CRI inspection before key handover.",
-  },
+const STORY_HIGHLIGHTS = [
+  { icon: Droplets, label: "pH-7.0 Snow Foam" },
+  { icon: Gauge, label: "3D Laser Alignment" },
+  { icon: Sparkles, label: "1200 GSM Microfiber" },
 ];
 
 export default function HomePage({ ready = true }) {
@@ -67,93 +23,138 @@ export default function HomePage({ ready = true }) {
       <Hero ready={ready} />
       <StatsStrip />
 
-      {/* Full-width Studio Directory Strip */}
-      <section className="w-full bg-[#14181A] py-20">
-        <div className="w-full px-4 sm:px-8 lg:px-12">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
-                Explore Our Studio
-              </span>
-              <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-                Everything Your Car{" "}
-                <span className="text-[#FFC629]">Deserves</span>
-              </h2>
+      {/* Visual Story Split: Less text, immediate visual clarity */}
+      <section className="w-full bg-white py-20">
+        <div className="grid w-full items-center gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
+          <div className="lg:col-span-6">
+            <div className="glass-card overflow-hidden rounded-3xl p-2.5">
+              <img
+                src={detailingImg}
+                alt="Car Winz Precision Polish"
+                loading="lazy"
+                className="aspect-[16/10] w-full rounded-2xl object-cover"
+              />
             </div>
-            <p className="max-w-xl text-sm text-slate-400">
-              Navigate to any dedicated section below for full package checklists,
-              3D wheel alignment specs, interactive before/after sliders, and instant WhatsApp booking.
+          </div>
+
+          <div className="lg:col-span-6">
+            <span className="text-xs font-bold tracking-[0.22em] text-[#D99B00] uppercase">
+              Why Car Winz
+            </span>
+            <div className="mt-2">
+              <HeadingReveal>
+                <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+                  Natham’s Studio for{" "}
+                  <span className="text-[#D99B00]">Spotless Cars</span>
+                </h2>
+              </HeadingReveal>
+            </div>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+              No harsh brushes or rushed wiping — just safe snow foam, deep
+              cabin care, and precision 3D wheel alignment.
             </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              {STORY_HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-[#0F172A]"
+                  >
+                    <Icon className="h-4 w-4 text-[#D99B00]" />
+                    {item.label}
+                  </span>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link
+                to="/services"
+                className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs tracking-wider uppercase"
+              >
+                See All 7 Services
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] underline decoration-[#FFC629] decoration-2 underline-offset-4 hover:text-[#D99B00]"
+              >
+                <CheckCircle2 className="h-4 w-4 text-[#D99B00]" />
+                View Sedan &amp; SUV Rates
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Scannable Visual Service Cards */}
+      <section className="w-full border-y border-slate-200 bg-[#F8FAFC] py-20">
+        <div className="w-full px-4 sm:px-8 lg:px-12">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold tracking-[0.22em] text-[#D99B00] uppercase">
+                Care Options
+              </span>
+              <HeadingReveal>
+                <h2 className="font-display mt-1 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+                  Choose Your <span className="text-[#D99B00]">Treatment</span>
+                </h2>
+              </HeadingReveal>
+            </div>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#D99B00] uppercase hover:underline"
+            >
+              View Full Menu
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPLORE_CARDS.map((card, idx) => {
-              const Icon = card.icon;
-              return (
-                <SmoothHoverCard key={card.to} delay={idx * 0.08} className="h-full">
-                  <Link
-                    to={card.to}
-                    className="glass-card glass-card-hover group flex h-full flex-col justify-between rounded-3xl p-6"
-                  >
+            {FEATURED_SERVICES.map((srv, idx) => (
+              <SmoothHoverCard key={srv.id} delay={idx * 0.06} className="h-full">
+                <Link
+                  to="/services"
+                  className="glass-card glass-card-hover group flex h-full flex-col overflow-hidden rounded-2xl"
+                >
+                  <div className="relative h-44 overflow-hidden">
+                    <img
+                      src={srv.image}
+                      alt={srv.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold text-[#0F172A] uppercase shadow-xs">
+                      {srv.duration}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#FFC629]/30 bg-[#FFC629]/10 text-[#FFC629] transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <h3 className="font-display text-xl font-bold text-white">
-                        {card.title}
+                      <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                        {srv.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                        {card.desc}
+                      <p className="mt-1 text-xs text-slate-500">
+                        {srv.recommendedFor}
                       </p>
                     </div>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#FFC629] uppercase transition-transform group-hover:translate-x-1">
-                      {card.cta}
-                      <ArrowRight className="h-4 w-4" />
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#D99B00]">
+                      View Details
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
-                  </Link>
-                </SmoothHoverCard>
-              );
-            })}
+                  </div>
+                </Link>
+              </SmoothHoverCard>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Extra Section: Studio Equipment & Quality Standards */}
-      <section className="w-full border-t border-white/5 bg-[#181D20] py-16">
-        <div className="w-full px-4 sm:px-8 lg:px-12">
-          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
-                Studio Standards
-              </span>
-              <h2 className="font-display mt-1 text-2xl font-extrabold text-white sm:text-3xl">
-                Built Around <span className="text-[#FFC629]">Paint-Safe Care</span>
-              </h2>
-            </div>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STUDIO_STANDARDS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <SmoothHoverCard key={item.title} delay={idx * 0.08}>
-                  <div className="glass-card glass-card-hover h-full rounded-2xl p-5">
-                    <Icon className="h-6 w-6 text-[#FFC629]" />
-                    <h3 className="font-display mt-3 text-base font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                      {item.detail}
-                    </p>
-                  </div>
-                </SmoothHoverCard>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* Interactive Before / After Visual Proof */}
+      <BeforeAfterSection />
 
       <PickAndDropBanner />
-      <WhyChooseUs />
       <ReviewsSection />
     </>
   );

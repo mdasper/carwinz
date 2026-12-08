@@ -56,23 +56,23 @@ export default function WheelAlignmentSection({ spotlightImage }) {
     <section
       id="alignment"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/5 bg-gradient-to-b from-[#1A2023] to-[#14181A] py-24"
+      className="relative overflow-hidden border-t border-slate-200 bg-white py-20"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="mb-12 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC629]/30 bg-[#FFC629]/10 px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#FFC629] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFC629]/50 bg-[#FFC629]/15 px-4 py-1 text-xs font-bold tracking-[0.2em] text-[#9A6E00] uppercase">
             <Crosshair className="h-3.5 w-3.5" />
             3D Laser Precision
           </span>
           <div className="mt-3 flex justify-center">
             <HeadingReveal>
-              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+              <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl lg:text-5xl">
                 Computerized{" "}
-                <span className="text-[#FFC629]">Wheel Alignment</span>
+                <span className="text-[#D99B00]">Wheel Alignment</span>
               </h2>
             </HeadingReveal>
           </div>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600">
             Sub-millimeter 3D optical calibration tailored for Indian roads —
             protecting your tyres, suspension, and fuel economy.
           </p>
@@ -90,13 +90,13 @@ export default function WheelAlignmentSection({ spotlightImage }) {
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
                 className="glass-card glass-card-hover rounded-2xl p-5"
               >
-                <span className="text-[11px] font-bold tracking-widest text-[#FFC629] uppercase">
+                <span className="text-[11px] font-bold tracking-widest text-[#D99B00] uppercase">
                   {item.angle}
                 </span>
-                <h3 className="font-display mt-1 text-lg font-bold text-white">
+                <h3 className="font-display mt-1 text-lg font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-300">{item.description}</p>
+                <p className="mt-1 text-sm text-slate-600">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -236,13 +236,13 @@ export default function WheelAlignmentSection({ spotlightImage }) {
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
                 className="glass-card glass-card-hover rounded-2xl p-5"
               >
-                <span className="text-[11px] font-bold tracking-widest text-[#FFC629] uppercase">
+                <span className="text-[11px] font-bold tracking-widest text-[#D99B00] uppercase">
                   {item.angle}
                 </span>
-                <h3 className="font-display mt-1 text-lg font-bold text-white">
+                <h3 className="font-display mt-1 text-lg font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-300">{item.description}</p>
+                <p className="mt-1 text-sm text-slate-600">{item.description}</p>
               </motion.div>
             ))}
           </div>

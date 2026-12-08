@@ -26,24 +26,24 @@ export default function ContactPage() {
       <RouteGuideAnimatedBanner />
 
       {/* Extra Section: Coverage Areas & Arrival Guide */}
-      <section className="w-full bg-[#14181A] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="glass-card rounded-3xl p-8">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#D99B00] uppercase">
                 <MapPin className="h-4 w-4" />
                 Pick & Drop Coverage
               </div>
-              <h3 className="font-display mt-2 text-2xl font-bold text-white">
-                Areas We Serve in & Around Natham
+              <h3 className="font-display mt-2 text-2xl font-bold text-[#0F172A]">
+                Areas We Serve in &amp; Around Natham
               </h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {COVERAGE_AREAS.map((area) => (
                   <div
                     key={area}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#181D20] p-3.5 text-sm text-slate-200"
+                    className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-sm text-slate-700"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFC629]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D99B00]" />
                     {area}
                   </div>
                 ))}
@@ -51,16 +51,16 @@ export default function ContactPage() {
             </div>
 
             <div className="glass-card rounded-3xl p-8">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#D99B00] uppercase">
                 <Car className="h-4 w-4" />
                 Smooth Arrival
               </div>
-              <h3 className="font-display mt-2 text-2xl font-bold text-white">
+              <h3 className="font-display mt-2 text-2xl font-bold text-[#0F172A]">
                 What to Expect When You Arrive
               </h3>
-              <ul className="mt-5 space-y-3 text-sm text-slate-300">
+              <ul className="mt-5 space-y-3 text-sm text-slate-600">
                 <li>• Wide driveway entry for hatchbacks, sedans, and full-size SUVs.</li>
-                <li>• Quick 3-minute walkaround inspection & upfront price confirmation.</li>
+                <li>• Quick 3-minute walkaround inspection &amp; upfront price confirmation.</li>
                 <li>• Shaded waiting area while your car is washed or aligned.</li>
                 <li>• Pay easily via UPI (GPay, PhonePe, Paytm), card, or cash.</li>
               </ul>

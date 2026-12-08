@@ -65,14 +65,14 @@ export default function Navbar() {
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 w-full transition-[padding,background-color,backdrop-filter,border-color] duration-300 ${
         scrolled
-          ? "border-b border-white/15 bg-[#0B0E10]/90 py-2 backdrop-blur-2xl shadow-lg shadow-black/60"
-          : "bg-gradient-to-b from-[#0B0E10]/95 to-transparent py-4 backdrop-blur-xs"
+          ? "border-b border-slate-200 bg-white/95 py-2 backdrop-blur-xl shadow-sm"
+          : "border-b border-slate-100 bg-white/85 py-3.5 backdrop-blur-md"
       }`}
     >
       <div className="flex w-full items-center justify-between px-4 sm:px-8 lg:px-12">
         {/* Brand Logo */}
         <Link to="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[#FFC629] bg-[#6B7478] shadow-[0_0_16px_rgba(255,198,41,0.3)] transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-[#FFC629] bg-[#6B7478] shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
             <img
               src={BUSINESS_INFO.logo}
               alt="Car Winz Car Care"
@@ -80,10 +80,10 @@ export default function Navbar() {
             />
           </div>
           <div className="min-w-0">
-            <span className="font-display block truncate text-sm font-extrabold tracking-wide text-white sm:text-lg">
-              CAR WINZ <span className="text-[#FFC629]">CAR CARE</span>
+            <span className="font-display block truncate text-sm font-extrabold tracking-wide text-[#0F172A] sm:text-lg">
+              CAR WINZ <span className="text-[#D99B00]">CAR CARE</span>
             </span>
-            <span className="block truncate text-[9px] font-semibold tracking-[0.18em] text-[#AAB3B8] uppercase sm:text-[10px] sm:tracking-[0.22em]">
+            <span className="block truncate text-[9px] font-semibold tracking-[0.18em] text-slate-500 uppercase sm:text-[10px] sm:tracking-[0.22em]">
               {BUSINESS_INFO.tagline} • {BUSINESS_INFO.city}
             </span>
           </div>
@@ -99,8 +99,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `relative py-1 text-sm font-semibold transition-colors ${
                   isActive
-                    ? "text-[#FFC629]"
-                    : "text-slate-200 hover:text-[#B6F23A]"
+                    ? "text-[#D99B00]"
+                    : "text-slate-700 hover:text-[#0F172A]"
                 }`
               }
             >
@@ -129,12 +129,12 @@ export default function Navbar() {
               type="button"
               onClick={() => setMoreOpen((prev) => !prev)}
               aria-expanded={moreOpen}
-              className="inline-flex items-center gap-1 py-1 text-sm font-semibold text-slate-200 transition-colors hover:text-[#B6F23A]"
+              className="inline-flex items-center gap-1 py-1 text-sm font-semibold text-slate-700 transition-colors hover:text-[#0F172A]"
             >
               More
               <ChevronDown
                 className={`h-4 w-4 transition-transform ${
-                  moreOpen ? "rotate-180 text-[#B6F23A]" : ""
+                  moreOpen ? "rotate-180 text-[#D99B00]" : ""
                 }`}
               />
             </button>
@@ -146,7 +146,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute top-full right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-white/10 bg-[#12171A]/95 p-1.5 shadow-2xl backdrop-blur-xl"
+                  className="absolute top-full right-0 mt-2 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"
                 >
                   {MORE_LINKS.map((item) => (
                     <NavLink
@@ -156,8 +156,8 @@ export default function Navbar() {
                       className={({ isActive }) =>
                         `block rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors ${
                           isActive
-                            ? "bg-[#FFC629]/15 text-[#FFC629]"
-                            : "text-slate-200 hover:bg-white/5 hover:text-[#B6F23A]"
+                            ? "bg-[#FFC629]/20 text-[#0F172A]"
+                            : "text-slate-700 hover:bg-slate-50 hover:text-[#D99B00]"
                         }`
                       }
                     >
@@ -176,7 +176,7 @@ export default function Navbar() {
             href={`tel:+${BUSINESS_INFO.phoneRaw}`}
             className="btn-lime-ghost flex items-center gap-1.5 rounded-full px-4 py-2 text-xs"
           >
-            <Phone className="h-3.5 w-3.5" />
+            <Phone className="h-3.5 w-3.5 text-[#D99B00]" />
             {BUSINESS_INFO.phoneDisplay}
           </a>
           <MagneticButton
@@ -194,7 +194,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#FFC629]/30 bg-[#12171A]/80 text-white lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] shadow-xs lg:hidden"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -209,7 +209,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-b border-white/10 bg-[#0B0E10]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-b border-slate-200 bg-white lg:hidden"
           >
             <div className="flex flex-col gap-2 px-6 py-5">
               {ALL_MOBILE_LINKS.map((link) => (
@@ -219,8 +219,8 @@ export default function Navbar() {
                   end={link.to === "/"}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `border-b border-white/5 py-2.5 text-sm font-semibold ${
-                      isActive ? "text-[#FFC629]" : "text-slate-200"
+                    `border-b border-slate-100 py-2.5 text-sm font-semibold ${
+                      isActive ? "text-[#D99B00]" : "text-slate-700"
                     }`
                   }
                 >

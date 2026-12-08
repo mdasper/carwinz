@@ -149,10 +149,10 @@ function ComparisonSlider({ item }) {
       />
 
       <div className="mt-2 px-1">
-        <h3 className="font-display text-lg font-bold text-white">
+        <h3 className="font-display text-lg font-bold text-[#0F172A]">
           {item.title}
         </h3>
-        <p className="text-xs text-slate-400">{item.subtitle}</p>
+        <p className="text-xs text-slate-500">{item.subtitle}</p>
       </div>
     </div>
   );
@@ -162,21 +162,21 @@ export default function BeforeAfterSection() {
   return (
     <section
       id="before-after"
-      className="bg-[#14181A] py-24"
+      className="bg-white py-20"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="mb-12 text-center">
-          <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+          <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
             Real Transformation
           </span>
           <div className="mt-2 flex justify-center">
             <HeadingReveal>
-              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-                Before & <span className="text-[#FFC629]">After</span>
+              <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl lg:text-5xl">
+                Before & <span className="text-[#D99B00]">After</span>
               </h2>
             </HeadingReveal>
           </div>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-500">
             Drag the slider across each bay transformation to see the
             difference Car Winz detailing makes.
           </p>

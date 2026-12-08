@@ -42,18 +42,18 @@ export default function ServicesPage() {
       />
 
       {/* Full-width Detailed Service Cards */}
-      <section className="w-full bg-[#14181A] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full space-y-10 px-4 sm:px-8 lg:px-12">
           {SERVICES.map((service, idx) => (
             <motion.article
               key={service.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className={`glass-card overflow-hidden rounded-3xl ${
                 service.highlight
-                  ? "border-2 border-[#FFC629]/70 shadow-[0_0_40px_rgba(255,198,41,0.16)]"
+                  ? "border-2 border-[#FFC629] shadow-lg"
                   : ""
               }`}
             >
@@ -69,36 +69,36 @@ export default function ServicesPage() {
                     className="h-full w-full"
                     imgClassName="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14181A]/80 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-[#FFC629] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#14181A] uppercase">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full bg-[#FFC629] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#0F172A] uppercase shadow-xs">
                     {service.tag}
                   </span>
                 </div>
 
                 <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
                   <div>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#1F2528] px-3 py-1 text-[#FFD95A]">
+                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3 py-1 font-semibold text-[#9A6E00]">
                         <Clock className="h-3.5 w-3.5" />
                         Duration: {service.duration}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#1F2528] px-3 py-1">
-                        <Shield className="h-3.5 w-3.5 text-[#FFC629]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3 py-1">
+                        <Shield className="h-3.5 w-3.5 text-[#D99B00]" />
                         {service.recommendedFor}
                       </span>
                     </div>
 
-                    <h2 className="font-display mt-4 text-2xl font-extrabold text-white sm:text-3xl">
+                    <h2 className="font-display mt-4 text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
                       {service.title}
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
                       {service.description}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-                      <Sparkles className="h-4 w-4 shrink-0 text-[#FFC629]" />
+                    <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
+                      <Sparkles className="h-4 w-4 shrink-0 text-[#D99B00]" />
                       <span>
-                        <strong className="text-slate-200">Products & Tools:</strong>{" "}
+                        <strong className="text-[#0F172A]">Products & Tools:</strong>{" "}
                         {service.productsUsed}
                       </span>
                     </div>
@@ -107,9 +107,9 @@ export default function ServicesPage() {
                       {service.highlights.map((item) => (
                         <div
                           key={item}
-                          className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-[#14181A]/70 p-3 text-xs text-slate-200 sm:text-sm"
+                          className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 text-xs text-slate-700 sm:text-sm"
                         >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFC629]/15 text-[#FFC629]">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                             <Check className="h-3 w-3" />
                           </span>
                           {item}
@@ -142,16 +142,16 @@ export default function ServicesPage() {
       <FoamWashAnimatedBanner />
 
       {/* Extra Section: Recommended Care Schedule */}
-      <section className="w-full bg-[#181D20] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               Maintenance Guide
             </span>
             <div className="mt-2">
               <HeadingReveal>
-                <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-                  Recommended <span className="text-[#FFC629]">Care Schedule</span>
+                <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+                  Recommended <span className="text-[#D99B00]">Care Schedule</span>
                 </h2>
               </HeadingReveal>
             </div>
@@ -160,14 +160,14 @@ export default function ServicesPage() {
             {CARE_SCHEDULE.map((item, idx) => (
               <SmoothHoverCard key={item.interval} delay={idx * 0.08}>
                 <div className="glass-card glass-card-hover h-full rounded-2xl p-6">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#FFC629] uppercase">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#D99B00] uppercase">
                     <Calendar className="h-4 w-4" />
                     {item.interval}
                   </div>
-                  <h3 className="font-display mt-3 text-lg font-bold text-white">
+                  <h3 className="font-display mt-3 text-lg font-bold text-[#0F172A]">
                     {item.service}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {item.tip}
                   </p>
                 </div>

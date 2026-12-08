@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl } from "../data";
+import { BUSINESS_INFO, SERVICES, buildWhatsAppUrl, isStudioOpenNow } from "../data";
 
 function InstagramIcon({ className = "h-4 w-4" }) {
   return (
@@ -41,24 +41,17 @@ const QUICK_LINKS = [
 ];
 
 export default function Footer() {
+  const open = isStudioOpenNow();
+
   return (
     <>
-      <footer className="relative w-full overflow-hidden border-t border-[#FFC629]/30 bg-gradient-to-b from-[#14181A] via-[#111517] to-[#0B0E10] pt-16 pb-28 md:pb-10">
-        {/* Top subtle gold glow */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-32"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(255,198,41,0.12), transparent 70%)",
-          }}
-        />
-
+      <footer className="relative w-full overflow-hidden border-t border-slate-200 bg-[#F8FAFC] pt-16 pb-28 md:pb-10">
         <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand Column */}
             <div className="lg:col-span-4">
               <Link to="/" className="inline-flex items-center gap-4">
-                <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[#FFC629] bg-[#6B7478] shadow-[0_0_24px_rgba(255,198,41,0.28)]">
+                <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[#FFC629] bg-[#6B7478] shadow-sm">
                   <img
                     src={BUSINESS_INFO.logo}
                     alt="Car Winz Car Care Logo"
@@ -66,19 +59,17 @@ export default function Footer() {
                   />
                 </div>
                 <div>
-                  <h3 className="font-display text-2xl font-extrabold text-white">
+                  <h3 className="font-display text-2xl font-extrabold text-[#0F172A]">
                     {BUSINESS_INFO.name}
                   </h3>
-                  <p className="text-xs font-bold tracking-[0.22em] text-[#FFC629] uppercase">
+                  <p className="text-xs font-bold tracking-[0.22em] text-[#D99B00] uppercase">
                     {BUSINESS_INFO.tagline}
                   </p>
                 </div>
               </Link>
 
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-                Natham’s premier automotive studio for snow foam washing,
-                interior deep cleaning, showroom detailing, and computerized 3D
-                wheel alignment.
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+                Natham’s trusted car wash, detailing &amp; 3D wheel alignment studio.
               </p>
 
               {/* Socials */}
@@ -90,7 +81,7 @@ export default function Footer() {
                   aria-label="Instagram"
                   className="btn-lime-ghost inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs"
                 >
-                  <InstagramIcon className="h-3.5 w-3.5" />
+                  <InstagramIcon className="h-3.5 w-3.5 text-[#D99B00]" />
                   {BUSINESS_INFO.instagramHandle}
                 </a>
               </div>
@@ -98,15 +89,15 @@ export default function Footer() {
 
             {/* Quick Links Column */}
             <div className="lg:col-span-2">
-              <h4 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+              <h4 className="font-display text-sm font-bold tracking-wider text-[#0F172A] uppercase">
                 Quick Links
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
                 {QUICK_LINKS.map((link) => (
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="transition-colors hover:text-[#B6F23A]"
+                      className="transition-colors hover:text-[#D99B00]"
                     >
                       {link.label}
                     </Link>
@@ -117,15 +108,15 @@ export default function Footer() {
 
             {/* Services Column */}
             <div className="lg:col-span-3">
-              <h4 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+              <h4 className="font-display text-sm font-bold tracking-wider text-[#0F172A] uppercase">
                 Our Services
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
                 {SERVICES.map((srv) => (
                   <li key={srv.id}>
                     <Link
                       to="/services"
-                      className="transition-colors hover:text-[#B6F23A]"
+                      className="transition-colors hover:text-[#D99B00]"
                     >
                       {srv.title}
                     </Link>
@@ -136,19 +127,19 @@ export default function Footer() {
 
             {/* Visit & Contact Column */}
             <div className="lg:col-span-3">
-              <h4 className="font-display text-sm font-bold tracking-wider text-white uppercase">
+              <h4 className="font-display text-sm font-bold tracking-wider text-[#0F172A] uppercase">
                 Visit Studio
               </h4>
-              <div className="mt-4 space-y-3.5 text-sm text-slate-300">
+              <div className="mt-4 space-y-3.5 text-sm text-slate-700">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC629]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
                   <div>
                     <p>{BUSINESS_INFO.address}</p>
                     <a
                       href={BUSINESS_INFO.googleMapsLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-semibold text-[#FFC629] underline underline-offset-2"
+                      className="text-xs font-semibold text-[#D99B00] underline underline-offset-2"
                     >
                       View on Google Maps
                     </a>
@@ -156,26 +147,36 @@ export default function Footer() {
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#FFC629]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D99B00]" />
                   <div>
                     <p className="flex items-center gap-2">
                       <span>Mon – Sat: {BUSINESS_INFO.timings}</span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#B6F23A]/15 px-2 py-0.5 text-[10px] font-bold text-[#B6F23A]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#B6F23A]" />
-                        Open
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          open
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            open ? "bg-emerald-600" : "bg-amber-600"
+                          }`}
+                        />
+                        {open ? "Open" : "Closed"}
                       </span>
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       Sunday: {BUSINESS_INFO.sundayTiming}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-[#FFC629]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#D99B00]" />
                   <a
                     href={`tel:+${BUSINESS_INFO.phoneRaw}`}
-                    className="font-semibold text-white hover:text-[#FFC629]"
+                    className="font-semibold text-[#0F172A] hover:text-[#D99B00]"
                   >
                     {BUSINESS_INFO.phoneDisplay}
                   </a>
@@ -195,36 +196,34 @@ export default function Footer() {
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
             <p>
               © {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights
               reserved.
             </p>
-            <p className="text-slate-400">
-              Near JPM Lodge, Natham • Dindigul, Tamil Nadu
-            </p>
+            <p>Near JPM Lodge, Natham • Dindigul, Tamil Nadu</p>
           </div>
         </div>
       </footer>
 
-      {/* Floating WhatsApp Button (Desktop & Mobile) with 8s lime ring pulse */}
+      {/* Floating WhatsApp Button (Desktop & Mobile) with 8s pulse */}
       <a
         href={buildWhatsAppUrl()}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="wa-lime-pulse fixed right-5 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.45)] transition hover:scale-110 md:bottom-6"
+        className="wa-lime-pulse fixed right-5 bottom-20 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.4)] transition hover:scale-110 md:bottom-6"
       >
         <WhatsAppLogo className="h-8 w-8" />
       </a>
 
       {/* Sticky Mobile Call Now Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#FFC629]/25 bg-[#14181A]/95 p-2.5 backdrop-blur-lg md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white/95 p-2.5 backdrop-blur-lg md:hidden">
         <a
           href={`tel:+${BUSINESS_INFO.phoneRaw}`}
           className="btn-lime-ghost flex items-center justify-center gap-2 rounded-full py-2.5 text-xs uppercase"
         >
-          <Phone className="h-4 w-4" />
+          <Phone className="h-4 w-4 text-[#D99B00]" />
           Call Now
         </a>
         <a

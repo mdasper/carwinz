@@ -41,15 +41,15 @@ export default function BeforeAfterPage() {
       <PolishShineAnimatedBanner />
 
       {/* Detailed Restoration Breakdowns */}
-      <section className="w-full bg-[#181D20] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+              <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
                 Treatment Breakdown
               </span>
-              <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-                How We Achieve <span className="text-[#FFC629]">Showroom Gloss</span>
+              <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+                How We Achieve <span className="text-[#D99B00]">Showroom Gloss</span>
               </h2>
             </div>
             <MagneticButton
@@ -69,29 +69,29 @@ export default function BeforeAfterPage() {
             {BEFORE_AFTER_ITEMS.map((item) => (
               <div
                 key={item.id}
-                className="glass-card rounded-3xl p-7 space-y-4"
+                className="glass-card space-y-4 rounded-3xl p-7"
               >
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="font-display text-xl font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
                 <div className="space-y-3 text-sm">
-                  <div className="rounded-xl border border-white/10 bg-[#14181A]/70 p-3.5">
-                    <span className="block text-[11px] font-bold tracking-wider text-rose-400 uppercase">
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5">
+                    <span className="block text-[11px] font-bold tracking-wider text-rose-700 uppercase">
                       Initial Condition
                     </span>
-                    <p className="mt-1 text-slate-300">{item.caseStudy.challenge}</p>
+                    <p className="mt-1 text-slate-700">{item.caseStudy.challenge}</p>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-[#14181A]/70 p-3.5">
-                    <span className="block text-[11px] font-bold tracking-wider text-[#FFC629] uppercase">
+                  <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                    <span className="block text-[11px] font-bold tracking-wider text-[#D99B00] uppercase">
                       Car Winz Treatment
                     </span>
-                    <p className="mt-1 text-slate-300">{item.caseStudy.solution}</p>
+                    <p className="mt-1 text-slate-700">{item.caseStudy.solution}</p>
                   </div>
-                  <div className="rounded-xl border border-[#FFC629]/30 bg-[#FFC629]/10 p-3.5">
-                    <span className="block text-[11px] font-bold tracking-wider text-[#FFD95A] uppercase">
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
+                    <span className="block text-[11px] font-bold tracking-wider text-emerald-700 uppercase">
                       Final Result
                     </span>
-                    <p className="mt-1 font-medium text-white">{item.caseStudy.result}</p>
+                    <p className="mt-1 font-medium text-[#0F172A]">{item.caseStudy.result}</p>
                   </div>
                 </div>
               </div>
@@ -101,25 +101,25 @@ export default function BeforeAfterPage() {
       </section>
 
       {/* Extra Section: Paint & Cabin Protection Tips */}
-      <section className="w-full border-t border-white/5 bg-[#14181A] py-20">
+      <section className="w-full border-t border-slate-200 bg-[#F8FAFC] py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               Expert Advice
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-              Keep That Gloss <span className="text-[#FFC629]">Longer</span>
+            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              Keep That Gloss <span className="text-[#D99B00]">Longer</span>
             </h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROTECTION_TIPS.map((tip, idx) => (
               <SmoothHoverCard key={tip.title} delay={idx * 0.08}>
                 <div className="glass-card glass-card-hover h-full rounded-2xl p-6">
-                  <ShieldCheck className="h-6 w-6 text-[#FFC629]" />
-                  <h3 className="font-display mt-3 text-lg font-bold text-white">
+                  <ShieldCheck className="h-6 w-6 text-[#D99B00]" />
+                  <h3 className="font-display mt-3 text-lg font-bold text-[#0F172A]">
                     {tip.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-400">{tip.detail}</p>
+                  <p className="mt-2 text-sm text-slate-600">{tip.detail}</p>
                 </div>
               </SmoothHoverCard>
             ))}

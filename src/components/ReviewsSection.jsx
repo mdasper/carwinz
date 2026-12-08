@@ -19,18 +19,18 @@ function ReviewCard({ review }) {
             />
           ))}
         </div>
-        <p className="text-sm leading-relaxed text-slate-200">
+        <p className="text-sm leading-relaxed text-slate-700">
           “{review.text}”
         </p>
       </div>
 
-      <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFC629]/20 font-display text-xs font-bold text-[#FFC629]">
+      <div className="mt-5 flex items-center gap-3 border-t border-slate-200 pt-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFC629]/20 font-display text-xs font-bold text-[#9A6E00]">
           {initials}
         </div>
         <div>
-          <p className="text-sm font-bold text-white">{review.name}</p>
-          <p className="text-xs text-slate-400">{review.car}</p>
+          <p className="text-sm font-bold text-[#0F172A]">{review.name}</p>
+          <p className="text-xs text-slate-500">{review.car}</p>
         </div>
       </div>
     </article>
@@ -43,11 +43,11 @@ export default function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="overflow-hidden border-y border-white/5 bg-[#14181A] py-24"
+      className="overflow-hidden border-y border-slate-200 bg-white py-20"
     >
       <div className="mb-12 w-full px-4 text-center sm:px-8 lg:px-12">
-        <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-          Trusted by <span className="text-[#FFC629]">Natham Drivers</span>
+        <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl lg:text-5xl">
+          Trusted by <span className="text-[#D99B00]">Natham Drivers</span>
         </h2>
       </div>
 

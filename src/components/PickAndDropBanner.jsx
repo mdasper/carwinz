@@ -5,21 +5,21 @@ import MagneticButton from "./MagneticButton";
 
 export default function PickAndDropBanner() {
   return (
-    <section className="relative w-full overflow-hidden border-y border-[#FFC629]/25 bg-gradient-to-r from-[#14181A] via-[#22282C] to-[#14181A] py-16">
+    <section className="relative w-full overflow-hidden border-y border-slate-200 bg-[#F8FAFC] py-16">
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-12">
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full border border-[#B6F23A]/35 bg-[#B6F23A]/15 px-3.5 py-1 text-xs font-bold tracking-widest text-[#B6F23A] uppercase">
+              <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold tracking-widest text-emerald-700 uppercase">
                 Doorstep Pick & Drop
               </span>
-              <h2 className="font-display mt-3 text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+              <h2 className="font-display mt-3 text-2xl font-extrabold text-[#0F172A] sm:text-3xl lg:text-4xl">
                 Too busy? We pick up your car and drop it back{" "}
-                <span className="text-[#FFC629]">sparkling clean.</span>
+                <span className="text-[#D99B00]">sparkling clean.</span>
               </h2>
-              <p className="mt-2 text-sm text-slate-300">
-                Available across Natham & nearby areas. Safe, insured handling
-                from your home or office straight to our detailing bay.
+              <p className="mt-2 text-sm text-slate-600">
+                Available across Natham &amp; nearby areas. Safe handling from your
+                home or office straight to our detailing bay.
               </p>
             </div>
 

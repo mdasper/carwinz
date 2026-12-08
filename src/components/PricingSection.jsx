@@ -90,23 +90,23 @@ export default function PricingSection() {
   return (
     <section
       id="pricing"
-      className="relative bg-gradient-to-b from-[#14181A] via-[#191F22] to-[#14181A] py-24"
+      className="relative bg-white py-20"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="mb-12 text-center">
-          <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+          <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
             Transparent Rates
           </span>
           <div className="mt-2 flex justify-center">
             <HeadingReveal>
-              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-                Luxury Care, <span className="text-[#FFC629]">Honest Pricing</span>
+              <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl lg:text-5xl">
+                Luxury Care, <span className="text-[#D99B00]">Honest Pricing</span>
               </h2>
             </HeadingReveal>
           </div>
 
           {/* Sedan / SUV Toggle */}
-          <div className="mt-7 inline-flex items-center rounded-full border border-[#FFC629]/35 bg-[#1F2528] p-1.5">
+          <div className="mt-7 inline-flex items-center rounded-full border border-slate-200 bg-[#F1F5F9] p-1.5">
             {["sedan", "suv"].map((type) => {
               const active = vehicleType === type;
               return (
@@ -115,14 +115,14 @@ export default function PricingSection() {
                   type="button"
                   onClick={() => setVehicleType(type)}
                   className={`relative rounded-full px-6 py-2 text-xs font-bold tracking-wider uppercase transition ${
-                    active ? "text-[#14181A]" : "text-slate-300 hover:text-white"
+                    active ? "text-[#0F172A]" : "text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="vehicleToggle"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFD95A] to-[#FFC629]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFD95A] to-[#FFC629] shadow-xs"
                     />
                   )}
                   <span className="relative z-10">
@@ -155,28 +155,28 @@ export default function PricingSection() {
                   </span>
                 )}
 
-                <h3 className="relative z-10 font-display text-2xl font-bold text-white">
+                <h3 className="relative z-10 font-display text-2xl font-bold text-[#0F172A]">
                   {plan.name}
                 </h3>
-                <p className="relative z-10 mt-2 text-sm text-slate-400">
+                <p className="relative z-10 mt-2 text-sm text-slate-600">
                   {plan.description}
                 </p>
 
                 {/* Odometer Price */}
-                <div className="relative z-10 my-6 border-y border-white/10 py-5">
+                <div className="relative z-10 my-6 border-y border-slate-200 py-5">
                   {plan.isQuote ? (
                     <div>
-                      <span className="font-display text-3xl font-extrabold text-[#FFC629]">
+                      <span className="font-display text-3xl font-extrabold text-[#D99B00]">
                         Call for Quote
                       </span>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500">
                         Custom pricing based on package & car condition
                       </p>
                     </div>
                   ) : (
                     <div className="flex items-baseline gap-2">
                       <OdometerPrice value={price} />
-                      <span className="text-xs font-medium text-slate-400 uppercase">
+                      <span className="text-xs font-medium text-slate-500 uppercase">
                         / {vehicleType === "sedan" ? "Sedan" : "SUV"}
                       </span>
                     </div>
@@ -192,9 +192,9 @@ export default function PricingSection() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.1 + fIdx * 0.06 }}
-                      className="flex items-start gap-2.5 text-sm text-slate-200"
+                      className="flex items-start gap-2.5 text-sm text-slate-700"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B6F23A]/15 text-[#B6F23A]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                       {feat}

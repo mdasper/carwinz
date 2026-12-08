@@ -28,17 +28,17 @@ export default function ProcessSection() {
     <section
       id="process"
       ref={containerRef}
-      className="bg-[#14181A] py-24"
+      className="bg-[#F8FAFC] py-20"
     >
       <div className="w-full px-4 sm:px-8 lg:px-12">
         <div className="mb-14 text-center">
-          <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+          <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
             Methodical Care
           </span>
           <div className="mt-2 flex justify-center">
             <HeadingReveal>
-              <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
-                Our 6-Step <span className="text-[#FFC629]">Studio Process</span>
+              <h2 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl lg:text-5xl">
+                Our 6-Step <span className="text-[#D99B00]">Studio Process</span>
               </h2>
             </HeadingReveal>
           </div>
@@ -46,14 +46,14 @@ export default function ProcessSection() {
 
         {/* Scroll-driven connecting gold line + driving gold car on desktop */}
         <div className="relative">
-          <div className="pointer-events-none absolute top-8 right-10 left-10 hidden h-0.5 bg-white/10 lg:block">
+          <div className="pointer-events-none absolute top-8 right-10 left-10 hidden h-0.5 bg-slate-200 lg:block">
             <motion.div
               style={{ scaleX: lineScaleX, transformOrigin: "left" }}
-              className="h-full w-full bg-gradient-to-r from-[#E0A800] via-[#FFC629] to-[#FFD95A] shadow-[0_0_12px_#FFC629]"
+              className="h-full w-full bg-gradient-to-r from-[#E0A800] via-[#FFC629] to-[#FFD95A]"
             />
             <motion.div
               style={{ left: carLeft }}
-              className="absolute -top-3.5 -translate-x-1/2 rounded-full bg-[#0B0E10] p-1 text-[#FFC629] shadow-[0_0_14px_rgba(255,198,41,0.65)]"
+              className="absolute -top-3.5 -translate-x-1/2 rounded-full border border-[#FFC629] bg-white p-1 text-[#D99B00] shadow-md"
             >
               <Car className="h-4 w-4" />
             </motion.div>
@@ -76,18 +76,18 @@ export default function ProcessSection() {
                   <div
                     className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 font-display text-lg font-black transition-all duration-300 ${
                       isCurrent
-                        ? "scale-105 border-[#FFC629] bg-[#1F2528] text-[#FFC629] shadow-[0_0_26px_rgba(255,198,41,0.55)]"
+                        ? "scale-105 border-[#FFC629] bg-[#FFC629] text-[#0F172A] shadow-lg"
                         : isCompleted
-                        ? "border-[#B6F23A] bg-[#B6F23A]/15 text-[#B6F23A]"
-                        : "border-[#FFC629]/45 bg-[#1F2528] text-[#FFC629]/80"
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                        : "border-slate-300 bg-white text-[#0F172A]"
                     }`}
                   >
                     {isCompleted ? <Check className="h-6 w-6" /> : item.step}
                   </div>
-                  <h3 className="font-display mt-4 text-base font-bold text-white">
+                  <h3 className="font-display mt-4 text-base font-bold text-[#0F172A]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     {item.description}
                   </p>
                 </motion.div>

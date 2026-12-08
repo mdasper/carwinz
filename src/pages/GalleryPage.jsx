@@ -60,7 +60,7 @@ export default function GalleryPage() {
         current="Gallery"
       />
 
-      <section className="w-full bg-[#14181A] py-16">
+      <section className="w-full bg-white py-16">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           {/* Category Filters + Instagram CTA */}
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
@@ -72,8 +72,8 @@ export default function GalleryPage() {
                   onClick={() => setActiveCat(cat)}
                   className={`rounded-full px-5 py-2 text-xs font-bold tracking-wider uppercase transition ${
                     activeCat === cat
-                      ? "bg-[#FFC629] text-[#14181A]"
-                      : "border border-[#FFC629]/30 bg-[#1F2528] text-slate-300 hover:border-[#FFC629] hover:text-white"
+                      ? "bg-[#FFC629] text-[#0F172A] shadow-xs"
+                      : "border border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-[#FFC629] hover:text-[#0F172A]"
                   }`}
                 >
                   {cat}
@@ -147,14 +147,14 @@ export default function GalleryPage() {
       <StudioBayAnimatedBanner />
 
       {/* Extra Section: Studio Bays & Equipment */}
-      <section className="w-full bg-[#181D20] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               Facility Overview
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-              Our Studio <span className="text-[#FFC629]">Zones & Equipment</span>
+            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              Our Studio <span className="text-[#D99B00]">Zones &amp; Equipment</span>
             </h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -163,11 +163,11 @@ export default function GalleryPage() {
               return (
                 <SmoothHoverCard key={spec.title} delay={idx * 0.08}>
                   <div className="glass-card glass-card-hover h-full rounded-2xl p-6">
-                    <Icon className="h-6 w-6 text-[#FFC629]" />
-                    <h3 className="font-display mt-3 text-lg font-bold text-white">
+                    <Icon className="h-6 w-6 text-[#D99B00]" />
+                    <h3 className="font-display mt-3 text-lg font-bold text-[#0F172A]">
                       {spec.title}
                     </h3>
-                    <p className="mt-2 text-sm text-slate-400">{spec.desc}</p>
+                    <p className="mt-2 text-sm text-slate-600">{spec.desc}</p>
                   </div>
                 </SmoothHoverCard>
               );

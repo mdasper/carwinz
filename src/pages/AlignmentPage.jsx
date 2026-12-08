@@ -45,14 +45,14 @@ export default function AlignmentPage() {
       <LaserAlignmentAnimatedBanner />
 
       {/* Technical Camber / Caster / Toe Breakdown */}
-      <section className="w-full bg-[#181D20] py-20">
+      <section className="w-full bg-white py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               How 3D Alignment Works
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-              The 3 Angles We <span className="text-[#FFC629]">Calibrate</span>
+            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              The 3 Angles We <span className="text-[#D99B00]">Calibrate</span>
             </h2>
           </div>
 
@@ -60,13 +60,13 @@ export default function AlignmentPage() {
             {ALIGNMENT_TECH_SPECS.map((spec, idx) => (
               <SmoothHoverCard key={spec.title} delay={idx * 0.1}>
                 <div className="glass-card glass-card-hover h-full rounded-3xl p-7">
-                  <span className="text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+                  <span className="text-xs font-bold tracking-widest text-[#D99B00] uppercase">
                     {spec.metric}
                   </span>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-white">
+                  <h3 className="font-display mt-2 text-2xl font-bold text-[#0F172A]">
                     {spec.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {spec.detail}
                   </p>
                 </div>
@@ -78,11 +78,11 @@ export default function AlignmentPage() {
           <div className="glass-card mt-12 rounded-3xl p-8 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#FFC629] uppercase">
+                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#D99B00] uppercase">
                   <AlertTriangle className="h-4 w-4" />
                   Warning Signs
                 </div>
-                <h3 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
+                <h3 className="font-display mt-2 text-2xl font-bold text-[#0F172A] sm:text-3xl">
                   When Does Your Car Need Alignment?
                 </h3>
               </div>
@@ -103,9 +103,9 @@ export default function AlignmentPage() {
               {ALIGNMENT_SYMPTOMS.map((sym, idx) => (
                 <div
                   key={sym}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#14181A]/80 p-4 text-sm text-slate-200"
+                  className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 text-sm text-slate-700"
                 >
-                  <span className="font-display text-base font-black text-[#FFC629]">
+                  <span className="font-display text-base font-black text-[#D99B00]">
                     0{idx + 1}
                   </span>
                   <span>{sym}</span>
@@ -117,14 +117,14 @@ export default function AlignmentPage() {
       </section>
 
       {/* Extra Section: 4-Step Alignment Bay Workflow */}
-      <section className="w-full border-t border-white/5 bg-[#14181A] py-20">
+      <section className="w-full border-t border-slate-200 bg-[#F8FAFC] py-20">
         <div className="w-full px-4 sm:px-8 lg:px-12">
           <div className="mb-10">
-            <span className="text-xs font-bold tracking-[0.24em] text-[#FFC629] uppercase">
+            <span className="text-xs font-bold tracking-[0.24em] text-[#D99B00] uppercase">
               Bay Procedure
             </span>
-            <h2 className="font-display mt-2 text-3xl font-extrabold text-white sm:text-4xl">
-              4-Step <span className="text-[#FFC629]">Alignment Workflow</span>
+            <h2 className="font-display mt-2 text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
+              4-Step <span className="text-[#D99B00]">Alignment Workflow</span>
             </h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -132,15 +132,15 @@ export default function AlignmentPage() {
               <SmoothHoverCard key={item.step} delay={idx * 0.08}>
                 <div className="glass-card glass-card-hover h-full rounded-2xl p-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl font-black text-[#FFC629]">
+                    <span className="font-display text-2xl font-black text-[#D99B00]">
                       {item.step}
                     </span>
-                    <CheckCircle2 className="h-5 w-5 text-[#FFC629]/70" />
+                    <CheckCircle2 className="h-5 w-5 text-[#D99B00]" />
                   </div>
-                  <h3 className="font-display mt-3 text-lg font-bold text-white">
+                  <h3 className="font-display mt-3 text-lg font-bold text-[#0F172A]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-400">{item.detail}</p>
+                  <p className="mt-2 text-sm text-slate-600">{item.detail}</p>
                 </div>
               </SmoothHoverCard>
             ))}
